@@ -1,0 +1,26 @@
+# Secrets — never commit these
+.env
+.env.*
+*.key
+*.pem
+credentials.json
+service-account*.json
+
+.DS_Store
+__pycache__/
+node_modules/
+npm-debug.log*
+*.log
+
+# Firebase
+.firebase/
+
+# Written into the workspace by google-github-actions/auth during deploys. Never commit.
+gha-creds-*.json
+
+# REAL STUDENT DATA never enters the repo. Source files and the snapshots built
+# from them live in private/ on the machine that runs the import, nowhere else.
+private/
+
+# the owner's plan-run records, never part of the repo.
+.superpowers/
