@@ -1,0 +1,163 @@
+rules_version = '2';
+
+// Seat Planner — Firestore security rules (project <your-project>).
+// Specification: docs/DATA-CONTRACT.md. Change that page first.
+//
+//   Synced data (access, sets, rosters, studentProfiles, directory, photos): written only by the
+//   Admin SDK, which bypasses rules. Clients on the access list read it; nobody writes it here.
+//   Photos may be got one at a time, never listed.
+//   Human-made data: classes (the owning teacher writes), visits (append, then close once) and
+//   teacherPrefs (a teacher's own My classes order; only that teacher reads or writes it).
+//   Everything not named below is denied.
+//
+// Students share @example.org, so the domain is never the only gate: the person must also
+// have an access/{lower-case email} document.
+//
+// Test: npm run test:rules
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // --- helpers -------------------------------------------------------------
+
+    function docPath(c, id) { return /databases/$(database)/documents/$(c)/$(id); }
+    function signedIn() { return request.auth != null; }
+
+    function isICS() {
+      return signedIn()
+        && request.auth.token.get('email_verified', false) == true
+        && request.auth.token.get('email', '').lower().matches('^[^@]+@example[.]org$');
+    }
+    function email() { return request.auth.token.email.lower(); }
+    function onList() { return isICS() && exists(docPath('access', email())); }
+
+    // The caller's staffId: a number, or null for a view-only person.
+    function myStaffId() { return get(docPath('access', email())).data.get('staffId', null); }
+
+    // The caller teaches this set: a numeric staffId that is in sets/{setId}.teacherIds.
+    function ownsSet(setId) {
+      return onList()
+        && myStaffId() is number
+        && exists(docPath('sets', setId))
+        && myStaffId() in get(docPath('sets', setId)).data.get('teacherIds', []);
+    }
+
+    function validLayout(l) {
+      return l == null
+        || (l is map
+            && l.keys().hasAll(['gridRows', 'gridCols', 'boardEdge', 'desks'])
+            && l.keys().hasOnly(['gridRows', 'gridCols', 'boardEdge', 'desks',
+                                 'copiedFrom', 'lastEditedBy', 'lastEditedAt'])
+            && l.gridRows is int && l.gridRows >= 1 && l.gridRows <= 25
+            && l.gridCols is int && l.gridCols >= 1 && l.gridCols <= 25
+            && l.boardEdge in ['top', 'right', 'bottom', 'left']
+            && l.desks is list && l.desks.size() <= 625
+            && (!('copiedFrom' in l.keys()) || l.copiedFrom is string)
+            && (!('lastEditedBy' in l.keys()) || (l.lastEditedBy is number && layoutAuthorOk(l.lastEditedBy)))
+            && (!('lastEditedAt' in l.keys()) || l.lastEditedAt is timestamp));
+    }
+
+    // The layout's own author is the writer, or unchanged from what is stored: a seating-only
+    // save sends the stored layout back as it is, whoever drew it. Its lastEditedAt is not tied to
+    // request.time for the same reason (and an adopted copy has none).
+    function storedLayoutAuthor() {
+      let old = resource == null ? null : resource.data.get('layout', null);
+      return old is map ? old.get('lastEditedBy', null) : null;
+    }
+    function layoutAuthorOk(by) {
+      return by == myStaffId() || by == storedLayoutAuthor();
+    }
+
+    function validClass(setId) {
+      let d = request.resource.data;
+      return d.keys().hasAll(['setId', 'seating', 'layout', 'lastEditedBy', 'lastEditedAt'])
+        && d.keys().hasOnly(['setId', 'seating', 'layout', 'lastEditedBy', 'lastEditedAt'])
+        && d.setId is int && string(d.setId) == setId
+        && d.seating is map && d.seating.size() <= 700
+        && validLayout(d.layout)
+        && d.lastEditedBy == myStaffId()
+        && d.lastEditedAt == request.time;
+    }
+
+    function validVisitCreate() {
+      let d = request.resource.data;
+      let f = ['studentId', 'classId', 'reason', 'out', 'in', 'byStaffId', 'byEmail'];
+      return d.keys().hasAll(f) && d.keys().hasOnly(f)
+        && d.studentId is number && d.classId is number
+        && d.reason in ['toilet', 'nurse']
+        && d.out == request.time
+        && d['in'] == null
+        && d.byEmail == email()
+        && d.byStaffId == myStaffId();
+    }
+
+    function validVisitClose() {
+      let d = request.resource.data;
+      return resource.data['in'] == null
+        && d['in'] == request.time
+        && d.closedByEmail == email()
+        && d.closedByStaffId == myStaffId()
+        && d.diff(resource.data).affectedKeys()
+             .hasAll(['in', 'closedByEmail', 'closedByStaffId'])
+        && d.diff(resource.data).affectedKeys()
+             .hasOnly(['in', 'closedByEmail', 'closedByStaffId']);
+    }
+
+    // A teacher's own preferences (today: the order of their My classes cards). Keyed by staffId,
+    // so every sign-in address of one person shares it. Only that person reads or writes it.
+    function validPrefs() {
+      let d = request.resource.data;
+      return d.keys().hasAll(['classOrder', 'updatedAt', 'updatedByEmail'])
+        && d.keys().hasOnly(['classOrder', 'updatedAt', 'updatedByEmail'])
+        && d.classOrder is list && d.classOrder.size() <= 200
+        && d.updatedAt == request.time
+        && d.updatedByEmail == email();
+    }
+    function isMe(id) { return onList() && myStaffId() is number && string(myStaffId()) == id; }
+
+    // --- the list ------------------------------------------------------------
+
+    // A client may get only its own access doc. No listing, no writes.
+    match /access/{e} {
+      allow get: if isICS() && e == email();
+      allow list, write: if false;
+    }
+
+    // --- synced collections: read only ---------------------------------------
+
+    match /sets/{id}            { allow read: if onList(); allow write: if false; }
+    match /rosters/{id}         { allow read: if onList(); allow write: if false; }
+    match /studentProfiles/{id} { allow read: if onList(); allow write: if false; }
+    match /directory/{id}       { allow read: if onList(); allow write: if false; }
+
+    // One photo per pupil, got by id when a class opens; never listed, never written by a client.
+    match /photos/{id} { allow get: if onList(); allow list, write: if false; }
+
+    // --- human-made collections ----------------------------------------------
+
+    match /classes/{setId} {
+      allow read: if onList();
+      allow create, update: if ownsSet(setId) && validClass(setId);
+      allow delete: if false;
+    }
+
+    match /visits/{id} {
+      allow read: if onList();
+      allow create: if onList() && validVisitCreate();
+      allow update: if onList() && validVisitClose();
+      allow delete: if false;
+    }
+
+    match /teacherPrefs/{id} {
+      allow get: if isMe(id);
+      allow create, update: if isMe(id) && validPrefs();
+      allow list, delete: if false;
+    }
+
+    // --- default deny --------------------------------------------------------
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

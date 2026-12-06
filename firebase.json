@@ -1,0 +1,25 @@
+{
+  "hosting": {
+    "public": "public",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "**/*.json", "**/*.md", "**/*.test.*", "fixtures/**"],
+    "_comment_ignore": "Only public/ is served, and json, md and test files are excluded on top of that, and fixtures/** (the synthetic data and stand-in photos) is excluded too, so the fixtures never reach the live site. Student data lives in Firestore behind the rules, never in a file anyone with the address can fetch.",
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          { "key": "X-Content-Type-Options", "value": "nosniff" },
+          { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+          { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+          { "key": "Cache-Control", "value": "no-cache" }
+        ]
+      }
+    ]
+  },
+  "firestore": { "rules": "firestore.rules", "indexes": "firestore.indexes.json" },
+  "emulators": {
+    "auth": { "port": 9099 },
+    "firestore": { "port": 8080 },
+    "hosting": { "port": 5003 },
+    "ui": { "enabled": false }
+  }
+}

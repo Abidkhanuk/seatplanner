@@ -1,0 +1,24 @@
+{
+  "name": "seat-planner",
+  "private": true,
+  "description": "Seat Planner: classroom seating charts with movable desks. The page needs no install; these are the checks and the data scripts.",
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test test/*.unit.test.mjs",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-seat-planner \"node --test --test-concurrency=1 test/rules.test.mjs\"",
+    "serve": "firebase emulators:start --only auth,firestore,hosting --project demo-seat-planner",
+    "seed": "node scripts/seed-emulator.mjs",
+    "access": "node scripts/access.mjs",
+    "import": "node scripts/import-snapshot.mjs"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
+    "firebase": "^12.19.0",
+    "firebase-admin": "^13.0.0",
+    "firebase-tools": "^15"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
