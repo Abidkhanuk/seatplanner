@@ -1,0 +1,4725 @@
+{
+  "generatedAt": "2026-11-13T18:49:27.001Z",
+  "synthetic": true,
+  "rooms": [
+    {
+      "id": 142,
+      "name": "Room 204",
+      "buildingId": 3,
+      "buildingName": "Secondary Block",
+      "hasLessons": true
+    },
+    {
+      "id": 143,
+      "name": "Room 108",
+      "buildingId": 3,
+      "buildingName": "Secondary Block",
+      "hasLessons": true
+    },
+    {
+      "id": 207,
+      "name": "Science Lab 2",
+      "buildingId": 5,
+      "buildingName": "Science Wing",
+      "hasLessons": true
+    }
+  ],
+  "staff": [
+    {
+      "id": 204,
+      "fullName": "R. Haddad",
+      "email": "r.haddad@example.org"
+    },
+    {
+      "id": 317,
+      "fullName": "N. Barakat",
+      "email": "n.barakat@example.org"
+    },
+    {
+      "id": 455,
+      "fullName": "S. Odeh",
+      "email": "s.odeh@example.org"
+    },
+    {
+      "id": 512,
+      "fullName": "L. Mansour",
+      "email": "l.mansour@example.org"
+    }
+  ],
+  "subjects": [
+    {
+      "id": 4,
+      "name": "English"
+    },
+    {
+      "id": 8,
+      "name": "History"
+    },
+    {
+      "id": 12,
+      "name": "Mathematics"
+    },
+    {
+      "id": 18,
+      "name": "Physics"
+    },
+    {
+      "id": 20,
+      "name": "Chemistry"
+    },
+    {
+      "id": 22,
+      "name": "Biology"
+    },
+    {
+      "id": 30,
+      "name": "Arabic"
+    },
+    {
+      "id": 40,
+      "name": "French"
+    }
+  ],
+  "sets": [
+    {
+      "id": 881,
+      "code": "9A/Ma1",
+      "name": "9A Mathematics",
+      "subjectId": 12,
+      "yearId": 9,
+      "teacherIds": [
+        204
+      ],
+      "primaryTeacherId": 204
+    },
+    {
+      "id": 902,
+      "code": "10B/Ph1",
+      "name": "10B Physics",
+      "subjectId": 18,
+      "yearId": 10,
+      "teacherIds": [
+        317
+      ],
+      "primaryTeacherId": 317
+    },
+    {
+      "id": 745,
+      "code": "8C/En2",
+      "name": "8C English",
+      "subjectId": 4,
+      "yearId": 8,
+      "teacherIds": [
+        204
+      ],
+      "primaryTeacherId": 204
+    },
+    {
+      "id": 911,
+      "code": "9B/Ma2",
+      "name": "9B Mathematics",
+      "subjectId": 12,
+      "yearId": 9,
+      "teacherIds": [
+        317
+      ],
+      "primaryTeacherId": 317
+    },
+    {
+      "id": 870,
+      "code": "9C/Hi1",
+      "name": "9C History",
+      "subjectId": 8,
+      "yearId": 9,
+      "teacherIds": [
+        204
+      ],
+      "primaryTeacherId": 204
+    },
+    {
+      "id": 930,
+      "code": "10A/Ch1",
+      "name": "10A Chemistry",
+      "subjectId": 20,
+      "yearId": 10,
+      "teacherIds": [
+        317
+      ],
+      "primaryTeacherId": 317
+    },
+    {
+      "id": 931,
+      "code": "10B/Bi1",
+      "name": "10B Biology",
+      "subjectId": 22,
+      "yearId": 10,
+      "teacherIds": [
+        512
+      ],
+      "primaryTeacherId": 512
+    },
+    {
+      "id": 760,
+      "code": "8A/En1",
+      "name": "8A English",
+      "subjectId": 4,
+      "yearId": 8,
+      "teacherIds": [
+        512
+      ],
+      "primaryTeacherId": 512
+    },
+    {
+      "id": 961,
+      "code": "11A/Ph1",
+      "name": "11A Physics",
+      "subjectId": 18,
+      "yearId": 11,
+      "teacherIds": [
+        317
+      ],
+      "primaryTeacherId": 317
+    },
+    {
+      "id": 640,
+      "code": "7C/Ar1",
+      "name": "7C Arabic",
+      "subjectId": 30,
+      "yearId": 7,
+      "teacherIds": [
+        512
+      ],
+      "primaryTeacherId": 512
+    },
+    {
+      "id": 990,
+      "code": "12A/Ma1",
+      "name": "12A Mathematics",
+      "subjectId": 12,
+      "yearId": 12,
+      "teacherIds": [
+        512
+      ],
+      "primaryTeacherId": 512
+    }
+  ],
+  "classes": {
+    "640": {
+      "setId": 640,
+      "roomId": 142,
+      "students": [
+        {
+          "id": 40163,
+          "name": "Sami Khalil",
+          "first": "Sami",
+          "last": "Khalil",
+          "band": "C",
+          "photo": true
+        },
+        {
+          "id": 40164,
+          "name": "Leen Barakat",
+          "first": "Leen",
+          "last": "Barakat",
+          "photo": true
+        },
+        {
+          "id": 40165,
+          "name": "Faris Haddad",
+          "first": "Faris",
+          "last": "Haddad",
+          "photo": true
+        },
+        {
+          "id": 40166,
+          "name": "Jana Fakhoury",
+          "first": "Jana",
+          "last": "Fakhoury",
+          "band": "D",
+          "photo": true
+        },
+        {
+          "id": 40167,
+          "name": "Bilal Jaber",
+          "first": "Bilal",
+          "last": "Jaber",
+          "photo": true
+        },
+        {
+          "id": 40168,
+          "name": "Aya Darwish",
+          "first": "Aya",
+          "last": "Darwish"
+        },
+        {
+          "id": 40169,
+          "name": "Nadim Murad",
+          "first": "Nadim",
+          "last": "Murad",
+          "photo": true
+        },
+        {
+          "id": 40170,
+          "name": "Salma Sabbagh",
+          "first": "Salma",
+          "last": "Sabbagh",
+          "band": "A",
+          "photo": true
+        },
+        {
+          "id": 40171,
+          "name": "Rami Qasem",
+          "first": "Rami",
+          "last": "Qasem",
+          "photo": true
+        },
+        {
+          "id": 40172,
+          "name": "Hala Mansour",
+          "first": "Hala",
+          "last": "Mansour",
+          "photo": true
+        },
+        {
+          "id": 40173,
+          "name": "Ziad Shami",
+          "first": "Ziad",
+          "last": "Shami",
+          "band": "B",
+          "photo": true
+        },
+        {
+          "id": 40174,
+          "name": "Farah Aziz",
+          "first": "Farah",
+          "last": "Aziz"
+        },
+        {
+          "id": 40175,
+          "name": "Adam Odeh",
+          "first": "Adam",
+          "last": "Odeh",
+          "band": "C",
+          "photo": true
+        },
+        {
+          "id": 40176,
+          "name": "Reem Nasser",
+          "first": "Reem",
+          "last": "Nasser",
+          "photo": true
+        },
+        {
+          "id": 40177,
+          "name": "Tamer Zahran",
+          "first": "Tamer",
+          "last": "Zahran",
+          "photo": true
+        },
+        {
+          "id": 40178,
+          "name": "Lara Khalil",
+          "first": "Lara",
+          "last": "Khalil",
+          "band": "D",
+          "photo": true
+        },
+        {
+          "id": 40179,
+          "name": "Basel Barakat",
+          "first": "Basel",
+          "last": "Barakat",
+          "photo": true
+        },
+        {
+          "id": 40180,
+          "name": "Amir Haddad",
+          "first": "Amir",
+          "last": "Haddad"
+        }
+      ],
+      "seating": {
+        "d2#0": 40163,
+        "d2#1": 40164,
+        "d3#0": 40165,
+        "d3#1": 40166,
+        "d4#0": 40167,
+        "d4#1": 40168,
+        "d5#0": 40169,
+        "d5#1": 40170,
+        "d6#0": 40171,
+        "d6#1": 40172,
+        "d7#0": 40173,
+        "d7#1": 40174,
+        "d8#0": 40175,
+        "d8#1": 40176
+      },
+      "layout": {
+        "gridRows": 15,
+        "gridCols": 15,
+        "boardEdge": "top",
+        "desks": [
+          {
+            "id": "d1",
+            "r": 0,
+            "c": 0,
+            "rot": 0,
+            "w": 2,
+            "h": 1,
+            "kind": "teacher"
+          },
+          {
+            "id": "d2",
+            "r": 1,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d3",
+            "r": 1,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d4",
+            "r": 1,
+            "c": 7,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d5",
+            "r": 3,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d6",
+            "r": 3,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d7",
+            "r": 3,
+            "c": 7,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d8",
+            "r": 5,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d9",
+            "r": 5,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d10",
+            "r": 5,
+            "c": 7,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d11",
+            "r": 7,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d12",
+            "r": 7,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d13",
+            "r": 7,
+            "c": 7,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          }
+        ],
+        "lastEditedBy": 512,
+        "lastEditedAt": "2026-11-13T18:49:27.001Z"
+      },
+      "lastEditedBy": 512,
+      "lastEditedAt": "2026-11-13T18:49:27.001Z"
+    },
+    "745": {
+      "setId": 745,
+      "roomId": 143,
+      "students": [
+        {
+          "id": 40037,
+          "name": "Noor Mansour",
+          "first": "Noor",
+          "last": "Mansour",
+          "photo": true
+        },
+        {
+          "id": 40038,
+          "name": "Tariq Shami",
+          "first": "Tariq",
+          "last": "Shami",
+          "band": "A",
+          "photo": true
+        },
+        {
+          "id": 40039,
+          "name": "Rania Aziz",
+          "first": "Rania",
+          "last": "Aziz",
+          "photo": true
+        },
+        {
+          "id": 40040,
+          "name": "Hadi Odeh",
+          "first": "Hadi",
+          "last": "Odeh",
+          "photo": true
+        },
+        {
+          "id": 40041,
+          "name": "Zaid Nasser",
+          "first": "Zaid",
+          "last": "Nasser",
+          "band": "B",
+          "photo": true
+        },
+        {
+          "id": 40042,
+          "name": "Maya Zahran",
+          "first": "Maya",
+          "last": "Zahran"
+        },
+        {
+          "id": 40043,
+          "name": "Sami Khalil",
+          "first": "Sami",
+          "last": "Khalil",
+          "band": "C",
+          "photo": true
+        },
+        {
+          "id": 40044,
+          "name": "Leen Barakat",
+          "first": "Leen",
+          "last": "Barakat",
+          "photo": true
+        },
+        {
+          "id": 40045,
+          "name": "Faris Haddad",
+          "first": "Faris",
+          "last": "Haddad",
+          "photo": true
+        },
+        {
+          "id": 40046,
+          "name": "Jana Fakhoury",
+          "first": "Jana",
+          "last": "Fakhoury",
+          "band": "D",
+          "photo": true
+        },
+        {
+          "id": 40047,
+          "name": "Bilal Jaber",
+          "first": "Bilal",
+          "last": "Jaber",
+          "photo": true
+        },
+        {
+          "id": 40048,
+          "name": "Aya Darwish",
+          "first": "Aya",
+          "last": "Darwish"
+        },
+        {
+          "id": 40049,
+          "name": "Nadim Murad",
+          "first": "Nadim",
+          "last": "Murad",
+          "photo": true
+        },
+        {
+          "id": 40050,
+          "name": "Salma Sabbagh",
+          "first": "Salma",
+          "last": "Sabbagh",
+          "band": "A",
+          "photo": true
+        },
+        {
+          "id": 40051,
+          "name": "Rami Qasem",
+          "first": "Rami",
+          "last": "Qasem",
+          "photo": true
+        },
+        {
+          "id": 40052,
+          "name": "Hala Mansour",
+          "first": "Hala",
+          "last": "Mansour",
+          "photo": true
+        },
+        {
+          "id": 40053,
+          "name": "Ziad Shami",
+          "first": "Ziad",
+          "last": "Shami",
+          "band": "B",
+          "photo": true
+        },
+        {
+          "id": 40054,
+          "name": "Farah Aziz",
+          "first": "Farah",
+          "last": "Aziz"
+        },
+        {
+          "id": 40501,
+          "name": "Noor Abdelrahmanalkhatib Yousef Abu Shanab Al Azizi",
+          "first": "Noor",
+          "last": "Abdelrahmanalkhatib Yousef Abu Shanab Al Azizi",
+          "photo": true
+        },
+        {
+          "id": 40503,
+          "name": "Rania Al Masri",
+          "first": "Rania",
+          "last": "Al Masri",
+          "photo": true
+        },
+        {
+          "id": 40511,
+          "name": "Lina Haddad",
+          "first": "Lina",
+          "last": "Haddad",
+          "band": "A",
+          "photo": true
+        }
+      ],
+      "seating": {
+        "d15#0": 40037,
+        "d15#1": 40038,
+        "d16#0": 40039,
+        "d16#1": 40040,
+        "d17#0": 40041,
+        "d17#1": 40042,
+        "d18#0": 40043,
+        "d18#1": 40044,
+        "d19#0": 40045,
+        "d19#1": 40046,
+        "d20#0": 40047,
+        "d20#1": 40048,
+        "d21#0": 40049,
+        "d21#1": 40050,
+        "d24#1": 40501,
+        "d22#1": 40503,
+        "d24#0": 40511
+      },
+      "layout": {
+        "gridRows": 15,
+        "gridCols": 15,
+        "boardEdge": "top",
+        "desks": [
+          {
+            "id": "d14",
+            "r": 0,
+            "c": 0,
+            "rot": 0,
+            "w": 2,
+            "h": 1,
+            "kind": "teacher"
+          },
+          {
+            "id": "d15",
+            "r": 1,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d16",
+            "r": 1,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d17",
+            "r": 3,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d18",
+            "r": 3,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d19",
+            "r": 5,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d20",
+            "r": 5,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d21",
+            "r": 7,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d22",
+            "r": 7,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d23",
+            "r": 9,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d24",
+            "r": 9,
+            "c": 4,
+            "rot": 45,
+            "w": 2,
+            "h": 1
+          }
+        ],
+        "lastEditedBy": 204,
+        "lastEditedAt": "2026-11-13T18:49:27.001Z"
+      },
+      "lastEditedBy": 204,
+      "lastEditedAt": "2026-11-13T18:49:27.001Z"
+    },
+    "760": {
+      "setId": 760,
+      "roomId": 143,
+      "students": [
+        {
+          "id": 40127,
+          "name": "Noor Mansour",
+          "first": "Noor",
+          "last": "Mansour",
+          "band": "C",
+          "photo": true
+        },
+        {
+          "id": 40128,
+          "name": "Tariq Shami",
+          "first": "Tariq",
+          "last": "Shami",
+          "photo": true
+        },
+        {
+          "id": 40129,
+          "name": "Rania Aziz",
+          "first": "Rania",
+          "last": "Aziz",
+          "photo": true
+        },
+        {
+          "id": 40130,
+          "name": "Hadi Odeh",
+          "first": "Hadi",
+          "last": "Odeh",
+          "band": "D",
+          "photo": true
+        },
+        {
+          "id": 40131,
+          "name": "Zaid Nasser",
+          "first": "Zaid",
+          "last": "Nasser",
+          "photo": true
+        },
+        {
+          "id": 40132,
+          "name": "Maya Zahran",
+          "first": "Maya",
+          "last": "Zahran"
+        },
+        {
+          "id": 40133,
+          "name": "Sami Khalil",
+          "first": "Sami",
+          "last": "Khalil",
+          "photo": true
+        },
+        {
+          "id": 40134,
+          "name": "Leen Barakat",
+          "first": "Leen",
+          "last": "Barakat",
+          "band": "A",
+          "photo": true
+        },
+        {
+          "id": 40135,
+          "name": "Faris Haddad",
+          "first": "Faris",
+          "last": "Haddad",
+          "photo": true
+        },
+        {
+          "id": 40136,
+          "name": "Jana Fakhoury",
+          "first": "Jana",
+          "last": "Fakhoury",
+          "photo": true
+        },
+        {
+          "id": 40137,
+          "name": "Bilal Jaber",
+          "first": "Bilal",
+          "last": "Jaber",
+          "band": "B",
+          "photo": true
+        },
+        {
+          "id": 40138,
+          "name": "Aya Darwish",
+          "first": "Aya",
+          "last": "Darwish"
+        },
+        {
+          "id": 40139,
+          "name": "Nadim Murad",
+          "first": "Nadim",
+          "last": "Murad",
+          "band": "C",
+          "photo": true
+        },
+        {
+          "id": 40140,
+          "name": "Salma Sabbagh",
+          "first": "Salma",
+          "last": "Sabbagh",
+          "photo": true
+        },
+        {
+          "id": 40141,
+          "name": "Rami Qasem",
+          "first": "Rami",
+          "last": "Qasem",
+          "photo": true
+        },
+        {
+          "id": 40142,
+          "name": "Hala Mansour",
+          "first": "Hala",
+          "last": "Mansour",
+          "band": "D",
+          "photo": true
+        },
+        {
+          "id": 40143,
+          "name": "Ziad Shami",
+          "first": "Ziad",
+          "last": "Shami",
+          "photo": true
+        },
+        {
+          "id": 40144,
+          "name": "Farah Aziz",
+          "first": "Farah",
+          "last": "Aziz"
+        }
+      ],
+      "seating": {
+        "d15#0": 40127,
+        "d15#1": 40128,
+        "d16#0": 40129,
+        "d16#1": 40130,
+        "d17#0": 40131,
+        "d17#1": 40132,
+        "d18#0": 40133,
+        "d18#1": 40134,
+        "d19#0": 40135,
+        "d19#1": 40136,
+        "d20#0": 40137,
+        "d20#1": 40138,
+        "d21#0": 40139,
+        "d21#1": 40140
+      },
+      "layout": {
+        "gridRows": 15,
+        "gridCols": 15,
+        "boardEdge": "top",
+        "desks": [
+          {
+            "id": "d14",
+            "r": 0,
+            "c": 0,
+            "rot": 0,
+            "w": 2,
+            "h": 1,
+            "kind": "teacher"
+          },
+          {
+            "id": "d15",
+            "r": 1,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d16",
+            "r": 1,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d17",
+            "r": 3,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d18",
+            "r": 3,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d19",
+            "r": 5,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d20",
+            "r": 5,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d21",
+            "r": 7,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d22",
+            "r": 7,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d23",
+            "r": 9,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d24",
+            "r": 9,
+            "c": 4,
+            "rot": 45,
+            "w": 2,
+            "h": 1
+          }
+        ],
+        "lastEditedBy": 512,
+        "lastEditedAt": "2026-11-13T18:49:27.001Z"
+      },
+      "lastEditedBy": 512,
+      "lastEditedAt": "2026-11-13T18:49:27.001Z"
+    },
+    "870": {
+      "setId": 870,
+      "roomId": 143,
+      "students": [
+        {
+          "id": 40073,
+          "name": "Sami Khalil",
+          "first": "Sami",
+          "last": "Khalil",
+          "photo": true
+        },
+        {
+          "id": 40074,
+          "name": "Leen Barakat",
+          "first": "Leen",
+          "last": "Barakat",
+          "band": "A",
+          "photo": true
+        },
+        {
+          "id": 40075,
+          "name": "Faris Haddad",
+          "first": "Faris",
+          "last": "Haddad",
+          "photo": true
+        },
+        {
+          "id": 40076,
+          "name": "Jana Fakhoury",
+          "first": "Jana",
+          "last": "Fakhoury",
+          "photo": true
+        },
+        {
+          "id": 40077,
+          "name": "Bilal Jaber",
+          "first": "Bilal",
+          "last": "Jaber",
+          "band": "B",
+          "photo": true
+        },
+        {
+          "id": 40078,
+          "name": "Aya Darwish",
+          "first": "Aya",
+          "last": "Darwish"
+        },
+        {
+          "id": 40079,
+          "name": "Nadim Murad",
+          "first": "Nadim",
+          "last": "Murad",
+          "band": "C",
+          "photo": true
+        },
+        {
+          "id": 40080,
+          "name": "Salma Sabbagh",
+          "first": "Salma",
+          "last": "Sabbagh",
+          "photo": true
+        },
+        {
+          "id": 40081,
+          "name": "Rami Qasem",
+          "first": "Rami",
+          "last": "Qasem",
+          "photo": true
+        },
+        {
+          "id": 40082,
+          "name": "Hala Mansour",
+          "first": "Hala",
+          "last": "Mansour",
+          "band": "D",
+          "photo": true
+        },
+        {
+          "id": 40083,
+          "name": "Ziad Shami",
+          "first": "Ziad",
+          "last": "Shami",
+          "photo": true
+        },
+        {
+          "id": 40084,
+          "name": "Farah Aziz",
+          "first": "Farah",
+          "last": "Aziz"
+        },
+        {
+          "id": 40085,
+          "name": "Adam Odeh",
+          "first": "Adam",
+          "last": "Odeh",
+          "photo": true
+        },
+        {
+          "id": 40086,
+          "name": "Reem Nasser",
+          "first": "Reem",
+          "last": "Nasser",
+          "band": "A",
+          "photo": true
+        },
+        {
+          "id": 40087,
+          "name": "Tamer Zahran",
+          "first": "Tamer",
+          "last": "Zahran",
+          "photo": true
+        },
+        {
+          "id": 40088,
+          "name": "Lara Khalil",
+          "first": "Lara",
+          "last": "Khalil",
+          "photo": true
+        },
+        {
+          "id": 40089,
+          "name": "Basel Barakat",
+          "first": "Basel",
+          "last": "Barakat",
+          "band": "B",
+          "photo": true
+        },
+        {
+          "id": 40090,
+          "name": "Amir Haddad",
+          "first": "Amir",
+          "last": "Haddad"
+        }
+      ],
+      "seating": {
+        "d15#0": 40073,
+        "d15#1": 40074,
+        "d16#0": 40075,
+        "d16#1": 40076,
+        "d17#0": 40077,
+        "d17#1": 40078,
+        "d18#0": 40079,
+        "d18#1": 40080,
+        "d19#0": 40081,
+        "d19#1": 40082,
+        "d20#0": 40083,
+        "d20#1": 40084,
+        "d21#0": 40085,
+        "d21#1": 40086
+      },
+      "layout": null,
+      "lastEditedBy": 204,
+      "lastEditedAt": "2026-11-13T18:49:27.001Z"
+    },
+    "881": {
+      "setId": 881,
+      "roomId": 142,
+      "students": [
+        {
+          "id": 40001,
+          "name": "Lina Fakhoury",
+          "first": "Lina",
+          "last": "Fakhoury",
+          "photo": true
+        },
+        {
+          "id": 40002,
+          "name": "Omar Jaber",
+          "first": "Omar",
+          "last": "Jaber",
+          "band": "A",
+          "photo": true
+        },
+        {
+          "id": 40003,
+          "name": "Sara Darwish",
+          "first": "Sara",
+          "last": "Darwish",
+          "photo": true
+        },
+        {
+          "id": 40004,
+          "name": "Yousef Murad",
+          "first": "Yousef",
+          "last": "Murad",
+          "photo": true
+        },
+        {
+          "id": 40005,
+          "name": "Dana Sabbagh",
+          "first": "Dana",
+          "last": "Sabbagh",
+          "band": "B",
+          "photo": true
+        },
+        {
+          "id": 40006,
+          "name": "Karim Qasem",
+          "first": "Karim",
+          "last": "Qasem"
+        },
+        {
+          "id": 40007,
+          "name": "Noor Mansour",
+          "first": "Noor",
+          "last": "Mansour",
+          "band": "C",
+          "photo": true
+        },
+        {
+          "id": 40008,
+          "name": "Tariq Shami",
+          "first": "Tariq",
+          "last": "Shami",
+          "photo": true
+        },
+        {
+          "id": 40009,
+          "name": "Rania Aziz",
+          "first": "Rania",
+          "last": "Aziz",
+          "photo": true
+        },
+        {
+          "id": 40010,
+          "name": "Hadi Odeh",
+          "first": "Hadi",
+          "last": "Odeh",
+          "band": "D",
+          "photo": true
+        },
+        {
+          "id": 40011,
+          "name": "Zaid Nasser",
+          "first": "Zaid",
+          "last": "Nasser",
+          "photo": true
+        },
+        {
+          "id": 40012,
+          "name": "Maya Zahran",
+          "first": "Maya",
+          "last": "Zahran"
+        },
+        {
+          "id": 40013,
+          "name": "Sami Khalil",
+          "first": "Sami",
+          "last": "Khalil",
+          "photo": true
+        },
+        {
+          "id": 40014,
+          "name": "Leen Barakat",
+          "first": "Leen",
+          "last": "Barakat",
+          "band": "A",
+          "photo": true
+        },
+        {
+          "id": 40015,
+          "name": "Faris Haddad",
+          "first": "Faris",
+          "last": "Haddad",
+          "photo": true
+        },
+        {
+          "id": 40016,
+          "name": "Jana Fakhoury",
+          "first": "Jana",
+          "last": "Fakhoury",
+          "photo": true
+        },
+        {
+          "id": 40017,
+          "name": "Bilal Jaber",
+          "first": "Bilal",
+          "last": "Jaber",
+          "band": "B",
+          "photo": true
+        },
+        {
+          "id": 40018,
+          "name": "Aya Darwish",
+          "first": "Aya",
+          "last": "Darwish"
+        },
+        {
+          "id": 40501,
+          "name": "Noor Abdelrahmanalkhatib Yousef Abu Shanab Al Azizi",
+          "first": "Noor",
+          "last": "Abdelrahmanalkhatib Yousef Abu Shanab Al Azizi",
+          "photo": true
+        },
+        {
+          "id": 40503,
+          "name": "Rania Al Masri",
+          "first": "Rania",
+          "last": "Al Masri",
+          "photo": true
+        },
+        {
+          "id": 40505,
+          "name": "Omar Khatib",
+          "first": "Omar",
+          "last": "Khatib",
+          "photo": true
+        },
+        {
+          "id": 40507,
+          "name": "Omar Karam",
+          "first": "Omar",
+          "last": "Karam",
+          "band": "B",
+          "photo": true
+        },
+        {
+          "id": 40509,
+          "name": "Abdel Rahman Odeh",
+          "first": "Abdel Rahman",
+          "last": "Odeh",
+          "photo": true
+        }
+      ],
+      "seating": {
+        "d2#0": 40001,
+        "d2#1": 40002,
+        "d3#0": 40003,
+        "d3#1": 40004,
+        "d4#0": 40005,
+        "d4#1": 40006,
+        "d5#0": 40007,
+        "d5#1": 40008,
+        "d6#0": 40009,
+        "d6#1": 40010,
+        "d7#0": 40011,
+        "d7#1": 40012,
+        "d8#0": 40013,
+        "d8#1": 40014,
+        "d9#0": 40501,
+        "d9#1": 40503,
+        "d10#0": 40505,
+        "d10#1": 40507,
+        "d11#0": 40509
+      },
+      "layout": {
+        "gridRows": 15,
+        "gridCols": 15,
+        "boardEdge": "top",
+        "desks": [
+          {
+            "id": "d1",
+            "r": 0,
+            "c": 0,
+            "rot": 0,
+            "w": 2,
+            "h": 1,
+            "kind": "teacher"
+          },
+          {
+            "id": "d2",
+            "r": 1,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d3",
+            "r": 1,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d4",
+            "r": 1,
+            "c": 7,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d5",
+            "r": 3,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d6",
+            "r": 3,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d7",
+            "r": 3,
+            "c": 7,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d8",
+            "r": 5,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d9",
+            "r": 5,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d10",
+            "r": 5,
+            "c": 7,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d11",
+            "r": 7,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d12",
+            "r": 7,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d13",
+            "r": 7,
+            "c": 7,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          }
+        ],
+        "lastEditedBy": 204,
+        "lastEditedAt": "2026-11-13T18:49:27.001Z"
+      },
+      "lastEditedBy": 204,
+      "lastEditedAt": "2026-11-13T18:49:27.001Z"
+    },
+    "902": {
+      "setId": 902,
+      "roomId": 142,
+      "students": [
+        {
+          "id": 40019,
+          "name": "Nadim Murad",
+          "first": "Nadim",
+          "last": "Murad",
+          "band": "C",
+          "photo": true
+        },
+        {
+          "id": 40020,
+          "name": "Salma Sabbagh",
+          "first": "Salma",
+          "last": "Sabbagh",
+          "photo": true
+        },
+        {
+          "id": 40021,
+          "name": "Rami Qasem",
+          "first": "Rami",
+          "last": "Qasem",
+          "photo": true
+        },
+        {
+          "id": 40022,
+          "name": "Hala Mansour",
+          "first": "Hala",
+          "last": "Mansour",
+          "band": "D",
+          "photo": true
+        },
+        {
+          "id": 40023,
+          "name": "Ziad Shami",
+          "first": "Ziad",
+          "last": "Shami",
+          "photo": true
+        },
+        {
+          "id": 40024,
+          "name": "Farah Aziz",
+          "first": "Farah",
+          "last": "Aziz"
+        },
+        {
+          "id": 40025,
+          "name": "Adam Odeh",
+          "first": "Adam",
+          "last": "Odeh",
+          "photo": true
+        },
+        {
+          "id": 40026,
+          "name": "Reem Nasser",
+          "first": "Reem",
+          "last": "Nasser",
+          "band": "A",
+          "photo": true
+        },
+        {
+          "id": 40027,
+          "name": "Tamer Zahran",
+          "first": "Tamer",
+          "last": "Zahran",
+          "photo": true
+        },
+        {
+          "id": 40028,
+          "name": "Lara Khalil",
+          "first": "Lara",
+          "last": "Khalil",
+          "photo": true
+        },
+        {
+          "id": 40029,
+          "name": "Basel Barakat",
+          "first": "Basel",
+          "last": "Barakat",
+          "band": "B",
+          "photo": true
+        },
+        {
+          "id": 40030,
+          "name": "Amir Haddad",
+          "first": "Amir",
+          "last": "Haddad"
+        },
+        {
+          "id": 40031,
+          "name": "Lina Fakhoury",
+          "first": "Lina",
+          "last": "Fakhoury",
+          "band": "C",
+          "photo": true
+        },
+        {
+          "id": 40032,
+          "name": "Omar Jaber",
+          "first": "Omar",
+          "last": "Jaber",
+          "photo": true
+        },
+        {
+          "id": 40033,
+          "name": "Sara Darwish",
+          "first": "Sara",
+          "last": "Darwish",
+          "photo": true
+        },
+        {
+          "id": 40034,
+          "name": "Yousef Murad",
+          "first": "Yousef",
+          "last": "Murad",
+          "band": "D",
+          "photo": true
+        },
+        {
+          "id": 40035,
+          "name": "Dana Sabbagh",
+          "first": "Dana",
+          "last": "Sabbagh",
+          "photo": true
+        },
+        {
+          "id": 40036,
+          "name": "Karim Qasem",
+          "first": "Karim",
+          "last": "Qasem"
+        }
+      ],
+      "seating": {
+        "d2#0": 40019,
+        "d2#1": 40020,
+        "d3#0": 40021,
+        "d3#1": 40022,
+        "d4#0": 40023,
+        "d4#1": 40024,
+        "d5#0": 40025,
+        "d5#1": 40026,
+        "d6#0": 40027,
+        "d6#1": 40028,
+        "d7#0": 40029,
+        "d7#1": 40030,
+        "d8#0": 40031,
+        "d8#1": 40032
+      },
+      "layout": {
+        "gridRows": 15,
+        "gridCols": 15,
+        "boardEdge": "top",
+        "desks": [
+          {
+            "id": "d1",
+            "r": 0,
+            "c": 0,
+            "rot": 0,
+            "w": 2,
+            "h": 1,
+            "kind": "teacher"
+          },
+          {
+            "id": "d2",
+            "r": 1,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d3",
+            "r": 1,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d4",
+            "r": 1,
+            "c": 7,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d5",
+            "r": 3,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d6",
+            "r": 3,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d7",
+            "r": 3,
+            "c": 7,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d8",
+            "r": 5,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d9",
+            "r": 5,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d10",
+            "r": 5,
+            "c": 7,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d11",
+            "r": 7,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d12",
+            "r": 7,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d13",
+            "r": 7,
+            "c": 7,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          }
+        ],
+        "lastEditedBy": 317,
+        "lastEditedAt": "2026-11-13T18:49:27.001Z"
+      },
+      "lastEditedBy": 317,
+      "lastEditedAt": "2026-11-13T18:49:27.001Z"
+    },
+    "911": {
+      "setId": 911,
+      "roomId": 143,
+      "students": [
+        {
+          "id": 40055,
+          "name": "Adam Odeh",
+          "first": "Adam",
+          "last": "Odeh",
+          "band": "C",
+          "photo": true
+        },
+        {
+          "id": 40056,
+          "name": "Reem Nasser",
+          "first": "Reem",
+          "last": "Nasser",
+          "photo": true
+        },
+        {
+          "id": 40057,
+          "name": "Tamer Zahran",
+          "first": "Tamer",
+          "last": "Zahran",
+          "photo": true
+        },
+        {
+          "id": 40058,
+          "name": "Lara Khalil",
+          "first": "Lara",
+          "last": "Khalil",
+          "band": "D",
+          "photo": true
+        },
+        {
+          "id": 40059,
+          "name": "Basel Barakat",
+          "first": "Basel",
+          "last": "Barakat",
+          "photo": true
+        },
+        {
+          "id": 40060,
+          "name": "Amir Haddad",
+          "first": "Amir",
+          "last": "Haddad"
+        },
+        {
+          "id": 40061,
+          "name": "Lina Fakhoury",
+          "first": "Lina",
+          "last": "Fakhoury",
+          "photo": true
+        },
+        {
+          "id": 40062,
+          "name": "Omar Jaber",
+          "first": "Omar",
+          "last": "Jaber",
+          "band": "A",
+          "photo": true
+        },
+        {
+          "id": 40063,
+          "name": "Sara Darwish",
+          "first": "Sara",
+          "last": "Darwish",
+          "photo": true
+        },
+        {
+          "id": 40064,
+          "name": "Yousef Murad",
+          "first": "Yousef",
+          "last": "Murad",
+          "photo": true
+        },
+        {
+          "id": 40065,
+          "name": "Dana Sabbagh",
+          "first": "Dana",
+          "last": "Sabbagh",
+          "band": "B",
+          "photo": true
+        },
+        {
+          "id": 40066,
+          "name": "Karim Qasem",
+          "first": "Karim",
+          "last": "Qasem"
+        },
+        {
+          "id": 40067,
+          "name": "Noor Mansour",
+          "first": "Noor",
+          "last": "Mansour",
+          "band": "C",
+          "photo": true
+        },
+        {
+          "id": 40068,
+          "name": "Tariq Shami",
+          "first": "Tariq",
+          "last": "Shami",
+          "photo": true
+        },
+        {
+          "id": 40069,
+          "name": "Rania Aziz",
+          "first": "Rania",
+          "last": "Aziz",
+          "photo": true
+        },
+        {
+          "id": 40070,
+          "name": "Hadi Odeh",
+          "first": "Hadi",
+          "last": "Odeh",
+          "band": "D",
+          "photo": true
+        },
+        {
+          "id": 40071,
+          "name": "Zaid Nasser",
+          "first": "Zaid",
+          "last": "Nasser",
+          "photo": true
+        },
+        {
+          "id": 40072,
+          "name": "Maya Zahran",
+          "first": "Maya",
+          "last": "Zahran"
+        }
+      ],
+      "seating": {
+        "d15#0": 40055,
+        "d15#1": 40056,
+        "d16#0": 40057,
+        "d16#1": 40058,
+        "d17#0": 40059,
+        "d17#1": 40060,
+        "d18#0": 40061,
+        "d18#1": 40062,
+        "d19#0": 40063,
+        "d19#1": 40064,
+        "d20#0": 40065,
+        "d20#1": 40066,
+        "d21#0": 40067,
+        "d21#1": 40068
+      },
+      "layout": {
+        "gridRows": 15,
+        "gridCols": 15,
+        "boardEdge": "top",
+        "desks": [
+          {
+            "id": "d14",
+            "r": 0,
+            "c": 0,
+            "rot": 0,
+            "w": 2,
+            "h": 1,
+            "kind": "teacher"
+          },
+          {
+            "id": "d15",
+            "r": 1,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d16",
+            "r": 1,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d17",
+            "r": 3,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d18",
+            "r": 3,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d19",
+            "r": 5,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d20",
+            "r": 5,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d21",
+            "r": 7,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d22",
+            "r": 7,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d23",
+            "r": 9,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d24",
+            "r": 9,
+            "c": 4,
+            "rot": 45,
+            "w": 2,
+            "h": 1
+          }
+        ],
+        "lastEditedBy": 317,
+        "lastEditedAt": "2026-11-13T18:49:27.001Z"
+      },
+      "lastEditedBy": 317,
+      "lastEditedAt": "2026-11-13T18:49:27.001Z"
+    },
+    "930": {
+      "setId": 930,
+      "roomId": 207,
+      "students": [
+        {
+          "id": 40091,
+          "name": "Lina Fakhoury",
+          "first": "Lina",
+          "last": "Fakhoury",
+          "band": "C",
+          "photo": true
+        },
+        {
+          "id": 40092,
+          "name": "Omar Jaber",
+          "first": "Omar",
+          "last": "Jaber",
+          "photo": true
+        },
+        {
+          "id": 40093,
+          "name": "Sara Darwish",
+          "first": "Sara",
+          "last": "Darwish",
+          "photo": true
+        },
+        {
+          "id": 40094,
+          "name": "Yousef Murad",
+          "first": "Yousef",
+          "last": "Murad",
+          "band": "D",
+          "photo": true
+        },
+        {
+          "id": 40095,
+          "name": "Dana Sabbagh",
+          "first": "Dana",
+          "last": "Sabbagh",
+          "photo": true
+        },
+        {
+          "id": 40096,
+          "name": "Karim Qasem",
+          "first": "Karim",
+          "last": "Qasem"
+        },
+        {
+          "id": 40097,
+          "name": "Noor Mansour",
+          "first": "Noor",
+          "last": "Mansour",
+          "photo": true
+        },
+        {
+          "id": 40098,
+          "name": "Tariq Shami",
+          "first": "Tariq",
+          "last": "Shami",
+          "band": "A",
+          "photo": true
+        },
+        {
+          "id": 40099,
+          "name": "Rania Aziz",
+          "first": "Rania",
+          "last": "Aziz",
+          "photo": true
+        },
+        {
+          "id": 40100,
+          "name": "Hadi Odeh",
+          "first": "Hadi",
+          "last": "Odeh",
+          "photo": true
+        },
+        {
+          "id": 40101,
+          "name": "Zaid Nasser",
+          "first": "Zaid",
+          "last": "Nasser",
+          "band": "B",
+          "photo": true
+        },
+        {
+          "id": 40102,
+          "name": "Maya Zahran",
+          "first": "Maya",
+          "last": "Zahran"
+        },
+        {
+          "id": 40103,
+          "name": "Sami Khalil",
+          "first": "Sami",
+          "last": "Khalil",
+          "band": "C",
+          "photo": true
+        },
+        {
+          "id": 40104,
+          "name": "Leen Barakat",
+          "first": "Leen",
+          "last": "Barakat",
+          "photo": true
+        },
+        {
+          "id": 40105,
+          "name": "Faris Haddad",
+          "first": "Faris",
+          "last": "Haddad",
+          "photo": true
+        },
+        {
+          "id": 40106,
+          "name": "Jana Fakhoury",
+          "first": "Jana",
+          "last": "Fakhoury",
+          "band": "D",
+          "photo": true
+        },
+        {
+          "id": 40107,
+          "name": "Bilal Jaber",
+          "first": "Bilal",
+          "last": "Jaber",
+          "photo": true
+        },
+        {
+          "id": 40108,
+          "name": "Aya Darwish",
+          "first": "Aya",
+          "last": "Darwish"
+        }
+      ],
+      "seating": {
+        "d26#0": 40091,
+        "d26#1": 40092,
+        "d26#2": 40093,
+        "d26#3": 40094,
+        "d27#0": 40095,
+        "d27#1": 40096,
+        "d27#2": 40097,
+        "d27#3": 40098,
+        "d30#0": 40099,
+        "d30#1": 40100,
+        "d31#0": 40101,
+        "d31#1": 40102,
+        "d28#0": 40103,
+        "d28#1": 40104
+      },
+      "layout": {
+        "gridRows": 15,
+        "gridCols": 15,
+        "boardEdge": "left",
+        "desks": [
+          {
+            "id": "d25",
+            "r": 0,
+            "c": 1,
+            "rot": 0,
+            "w": 1,
+            "h": 2,
+            "kind": "teacher"
+          },
+          {
+            "id": "d26",
+            "r": 1,
+            "c": 3,
+            "rot": 0,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "id": "d27",
+            "r": 1,
+            "c": 7,
+            "rot": 0,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "id": "d28",
+            "r": 5,
+            "c": 3,
+            "rot": 0,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "id": "d29",
+            "r": 5,
+            "c": 7,
+            "rot": 0,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "id": "d30",
+            "r": 1,
+            "c": 11,
+            "rot": 0,
+            "w": 1,
+            "h": 2
+          },
+          {
+            "id": "d31",
+            "r": 3,
+            "c": 11,
+            "rot": 0,
+            "w": 1,
+            "h": 2
+          },
+          {
+            "id": "d32",
+            "r": 5,
+            "c": 11,
+            "rot": 0,
+            "w": 1,
+            "h": 2
+          },
+          {
+            "id": "d33",
+            "r": 7,
+            "c": 11,
+            "rot": 0,
+            "w": 1,
+            "h": 2
+          }
+        ],
+        "lastEditedBy": 317,
+        "lastEditedAt": "2026-11-13T18:49:27.001Z"
+      },
+      "lastEditedBy": 317,
+      "lastEditedAt": "2026-11-13T18:49:27.001Z"
+    },
+    "931": {
+      "setId": 931,
+      "roomId": 207,
+      "students": [
+        {
+          "id": 40109,
+          "name": "Nadim Murad",
+          "first": "Nadim",
+          "last": "Murad",
+          "photo": true
+        },
+        {
+          "id": 40110,
+          "name": "Salma Sabbagh",
+          "first": "Salma",
+          "last": "Sabbagh",
+          "band": "A",
+          "photo": true
+        },
+        {
+          "id": 40111,
+          "name": "Rami Qasem",
+          "first": "Rami",
+          "last": "Qasem",
+          "photo": true
+        },
+        {
+          "id": 40112,
+          "name": "Hala Mansour",
+          "first": "Hala",
+          "last": "Mansour",
+          "photo": true
+        },
+        {
+          "id": 40113,
+          "name": "Ziad Shami",
+          "first": "Ziad",
+          "last": "Shami",
+          "band": "B",
+          "photo": true
+        },
+        {
+          "id": 40114,
+          "name": "Farah Aziz",
+          "first": "Farah",
+          "last": "Aziz"
+        },
+        {
+          "id": 40115,
+          "name": "Adam Odeh",
+          "first": "Adam",
+          "last": "Odeh",
+          "band": "C",
+          "photo": true
+        },
+        {
+          "id": 40116,
+          "name": "Reem Nasser",
+          "first": "Reem",
+          "last": "Nasser",
+          "photo": true
+        },
+        {
+          "id": 40117,
+          "name": "Tamer Zahran",
+          "first": "Tamer",
+          "last": "Zahran",
+          "photo": true
+        },
+        {
+          "id": 40118,
+          "name": "Lara Khalil",
+          "first": "Lara",
+          "last": "Khalil",
+          "band": "D",
+          "photo": true
+        },
+        {
+          "id": 40119,
+          "name": "Basel Barakat",
+          "first": "Basel",
+          "last": "Barakat",
+          "photo": true
+        },
+        {
+          "id": 40120,
+          "name": "Amir Haddad",
+          "first": "Amir",
+          "last": "Haddad"
+        },
+        {
+          "id": 40121,
+          "name": "Lina Fakhoury",
+          "first": "Lina",
+          "last": "Fakhoury",
+          "photo": true
+        },
+        {
+          "id": 40122,
+          "name": "Omar Jaber",
+          "first": "Omar",
+          "last": "Jaber",
+          "band": "A",
+          "photo": true
+        },
+        {
+          "id": 40123,
+          "name": "Sara Darwish",
+          "first": "Sara",
+          "last": "Darwish",
+          "photo": true
+        },
+        {
+          "id": 40124,
+          "name": "Yousef Murad",
+          "first": "Yousef",
+          "last": "Murad",
+          "photo": true
+        },
+        {
+          "id": 40125,
+          "name": "Dana Sabbagh",
+          "first": "Dana",
+          "last": "Sabbagh",
+          "band": "B",
+          "photo": true
+        },
+        {
+          "id": 40126,
+          "name": "Karim Qasem",
+          "first": "Karim",
+          "last": "Qasem"
+        }
+      ],
+      "seating": {
+        "d26#0": 40109,
+        "d26#1": 40110,
+        "d26#2": 40111,
+        "d26#3": 40112,
+        "d27#0": 40113,
+        "d27#1": 40114,
+        "d27#2": 40115,
+        "d27#3": 40116,
+        "d30#0": 40117,
+        "d30#1": 40118,
+        "d31#0": 40119,
+        "d31#1": 40120,
+        "d28#0": 40121,
+        "d28#1": 40122
+      },
+      "layout": {
+        "gridRows": 15,
+        "gridCols": 15,
+        "boardEdge": "left",
+        "desks": [
+          {
+            "id": "d25",
+            "r": 0,
+            "c": 1,
+            "rot": 0,
+            "w": 1,
+            "h": 2,
+            "kind": "teacher"
+          },
+          {
+            "id": "d26",
+            "r": 1,
+            "c": 3,
+            "rot": 0,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "id": "d27",
+            "r": 1,
+            "c": 7,
+            "rot": 0,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "id": "d28",
+            "r": 5,
+            "c": 3,
+            "rot": 0,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "id": "d29",
+            "r": 5,
+            "c": 7,
+            "rot": 0,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "id": "d30",
+            "r": 1,
+            "c": 11,
+            "rot": 0,
+            "w": 1,
+            "h": 2
+          },
+          {
+            "id": "d31",
+            "r": 3,
+            "c": 11,
+            "rot": 0,
+            "w": 1,
+            "h": 2
+          },
+          {
+            "id": "d32",
+            "r": 5,
+            "c": 11,
+            "rot": 0,
+            "w": 1,
+            "h": 2
+          },
+          {
+            "id": "d33",
+            "r": 7,
+            "c": 11,
+            "rot": 0,
+            "w": 1,
+            "h": 2
+          }
+        ],
+        "lastEditedBy": 512,
+        "lastEditedAt": "2026-11-13T18:49:27.001Z"
+      },
+      "lastEditedBy": 512,
+      "lastEditedAt": "2026-11-13T18:49:27.001Z"
+    },
+    "961": {
+      "setId": 961,
+      "roomId": 207,
+      "students": [
+        {
+          "id": 40145,
+          "name": "Adam Odeh",
+          "first": "Adam",
+          "last": "Odeh",
+          "photo": true
+        },
+        {
+          "id": 40146,
+          "name": "Reem Nasser",
+          "first": "Reem",
+          "last": "Nasser",
+          "band": "A",
+          "photo": true
+        },
+        {
+          "id": 40147,
+          "name": "Tamer Zahran",
+          "first": "Tamer",
+          "last": "Zahran",
+          "photo": true
+        },
+        {
+          "id": 40148,
+          "name": "Lara Khalil",
+          "first": "Lara",
+          "last": "Khalil",
+          "photo": true
+        },
+        {
+          "id": 40149,
+          "name": "Basel Barakat",
+          "first": "Basel",
+          "last": "Barakat",
+          "band": "B",
+          "photo": true
+        },
+        {
+          "id": 40150,
+          "name": "Amir Haddad",
+          "first": "Amir",
+          "last": "Haddad"
+        },
+        {
+          "id": 40151,
+          "name": "Lina Fakhoury",
+          "first": "Lina",
+          "last": "Fakhoury",
+          "band": "C",
+          "photo": true
+        },
+        {
+          "id": 40152,
+          "name": "Omar Jaber",
+          "first": "Omar",
+          "last": "Jaber",
+          "photo": true
+        },
+        {
+          "id": 40153,
+          "name": "Sara Darwish",
+          "first": "Sara",
+          "last": "Darwish",
+          "photo": true
+        },
+        {
+          "id": 40154,
+          "name": "Yousef Murad",
+          "first": "Yousef",
+          "last": "Murad",
+          "band": "D",
+          "photo": true
+        },
+        {
+          "id": 40155,
+          "name": "Dana Sabbagh",
+          "first": "Dana",
+          "last": "Sabbagh",
+          "photo": true
+        },
+        {
+          "id": 40156,
+          "name": "Karim Qasem",
+          "first": "Karim",
+          "last": "Qasem"
+        },
+        {
+          "id": 40157,
+          "name": "Noor Mansour",
+          "first": "Noor",
+          "last": "Mansour",
+          "photo": true
+        },
+        {
+          "id": 40158,
+          "name": "Tariq Shami",
+          "first": "Tariq",
+          "last": "Shami",
+          "band": "A",
+          "photo": true
+        },
+        {
+          "id": 40159,
+          "name": "Rania Aziz",
+          "first": "Rania",
+          "last": "Aziz",
+          "photo": true
+        },
+        {
+          "id": 40160,
+          "name": "Hadi Odeh",
+          "first": "Hadi",
+          "last": "Odeh",
+          "photo": true
+        },
+        {
+          "id": 40161,
+          "name": "Zaid Nasser",
+          "first": "Zaid",
+          "last": "Nasser",
+          "band": "B",
+          "photo": true
+        },
+        {
+          "id": 40162,
+          "name": "Maya Zahran",
+          "first": "Maya",
+          "last": "Zahran"
+        }
+      ],
+      "seating": {
+        "d26#0": 40145,
+        "d26#1": 40146,
+        "d26#2": 40147,
+        "d26#3": 40148,
+        "d27#0": 40149,
+        "d27#1": 40150,
+        "d27#2": 40151,
+        "d27#3": 40152,
+        "d30#0": 40153,
+        "d30#1": 40154,
+        "d31#0": 40155,
+        "d31#1": 40156,
+        "d28#0": 40157,
+        "d28#1": 40158
+      },
+      "layout": {
+        "gridRows": 15,
+        "gridCols": 15,
+        "boardEdge": "left",
+        "desks": [
+          {
+            "id": "d25",
+            "r": 0,
+            "c": 1,
+            "rot": 0,
+            "w": 1,
+            "h": 2,
+            "kind": "teacher"
+          },
+          {
+            "id": "d26",
+            "r": 1,
+            "c": 3,
+            "rot": 0,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "id": "d27",
+            "r": 1,
+            "c": 7,
+            "rot": 0,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "id": "d28",
+            "r": 5,
+            "c": 3,
+            "rot": 0,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "id": "d29",
+            "r": 5,
+            "c": 7,
+            "rot": 0,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "id": "d30",
+            "r": 1,
+            "c": 11,
+            "rot": 0,
+            "w": 1,
+            "h": 2
+          },
+          {
+            "id": "d31",
+            "r": 3,
+            "c": 11,
+            "rot": 0,
+            "w": 1,
+            "h": 2
+          },
+          {
+            "id": "d32",
+            "r": 5,
+            "c": 11,
+            "rot": 0,
+            "w": 1,
+            "h": 2
+          },
+          {
+            "id": "d33",
+            "r": 7,
+            "c": 11,
+            "rot": 0,
+            "w": 1,
+            "h": 2
+          }
+        ],
+        "lastEditedBy": 317,
+        "lastEditedAt": "2026-11-13T18:49:27.001Z"
+      },
+      "lastEditedBy": 317,
+      "lastEditedAt": "2026-11-13T18:49:27.001Z"
+    },
+    "990": {
+      "setId": 990,
+      "roomId": 142,
+      "students": [
+        {
+          "id": 40181,
+          "name": "Lina Fakhoury",
+          "first": "Lina",
+          "last": "Fakhoury",
+          "photo": true
+        },
+        {
+          "id": 40182,
+          "name": "Omar Jaber",
+          "first": "Omar",
+          "last": "Jaber",
+          "band": "A",
+          "photo": true
+        },
+        {
+          "id": 40183,
+          "name": "Sara Darwish",
+          "first": "Sara",
+          "last": "Darwish",
+          "photo": true
+        },
+        {
+          "id": 40184,
+          "name": "Yousef Murad",
+          "first": "Yousef",
+          "last": "Murad",
+          "photo": true
+        },
+        {
+          "id": 40185,
+          "name": "Dana Sabbagh",
+          "first": "Dana",
+          "last": "Sabbagh",
+          "band": "B",
+          "photo": true
+        },
+        {
+          "id": 40186,
+          "name": "Karim Qasem",
+          "first": "Karim",
+          "last": "Qasem"
+        },
+        {
+          "id": 40187,
+          "name": "Noor Mansour",
+          "first": "Noor",
+          "last": "Mansour",
+          "band": "C",
+          "photo": true
+        },
+        {
+          "id": 40188,
+          "name": "Tariq Shami",
+          "first": "Tariq",
+          "last": "Shami",
+          "photo": true
+        },
+        {
+          "id": 40189,
+          "name": "Rania Aziz",
+          "first": "Rania",
+          "last": "Aziz",
+          "photo": true
+        },
+        {
+          "id": 40190,
+          "name": "Hadi Odeh",
+          "first": "Hadi",
+          "last": "Odeh",
+          "band": "D",
+          "photo": true
+        },
+        {
+          "id": 40191,
+          "name": "Zaid Nasser",
+          "first": "Zaid",
+          "last": "Nasser",
+          "photo": true
+        },
+        {
+          "id": 40192,
+          "name": "Maya Zahran",
+          "first": "Maya",
+          "last": "Zahran"
+        },
+        {
+          "id": 40193,
+          "name": "Sami Khalil",
+          "first": "Sami",
+          "last": "Khalil",
+          "photo": true
+        },
+        {
+          "id": 40194,
+          "name": "Leen Barakat",
+          "first": "Leen",
+          "last": "Barakat",
+          "band": "A",
+          "photo": true
+        },
+        {
+          "id": 40195,
+          "name": "Faris Haddad",
+          "first": "Faris",
+          "last": "Haddad",
+          "photo": true
+        },
+        {
+          "id": 40196,
+          "name": "Jana Fakhoury",
+          "first": "Jana",
+          "last": "Fakhoury",
+          "photo": true
+        },
+        {
+          "id": 40197,
+          "name": "Bilal Jaber",
+          "first": "Bilal",
+          "last": "Jaber",
+          "band": "B",
+          "photo": true
+        },
+        {
+          "id": 40198,
+          "name": "Aya Darwish",
+          "first": "Aya",
+          "last": "Darwish"
+        }
+      ],
+      "seating": {
+        "d2#0": 40181,
+        "d2#1": 40182,
+        "d3#0": 40183,
+        "d3#1": 40184,
+        "d4#0": 40185,
+        "d4#1": 40186,
+        "d5#0": 40187,
+        "d5#1": 40188,
+        "d6#0": 40189,
+        "d6#1": 40190,
+        "d7#0": 40191,
+        "d7#1": 40192,
+        "d8#0": 40193,
+        "d8#1": 40194
+      },
+      "layout": {
+        "gridRows": 15,
+        "gridCols": 15,
+        "boardEdge": "top",
+        "desks": [
+          {
+            "id": "d1",
+            "r": 0,
+            "c": 0,
+            "rot": 0,
+            "w": 2,
+            "h": 1,
+            "kind": "teacher"
+          },
+          {
+            "id": "d2",
+            "r": 1,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d3",
+            "r": 1,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d4",
+            "r": 1,
+            "c": 7,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d5",
+            "r": 3,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d6",
+            "r": 3,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d7",
+            "r": 3,
+            "c": 7,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d8",
+            "r": 5,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d9",
+            "r": 5,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d10",
+            "r": 5,
+            "c": 7,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d11",
+            "r": 7,
+            "c": 1,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d12",
+            "r": 7,
+            "c": 4,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "id": "d13",
+            "r": 7,
+            "c": 7,
+            "rot": 0,
+            "w": 2,
+            "h": 1
+          }
+        ],
+        "lastEditedBy": 512,
+        "lastEditedAt": "2026-11-13T18:49:27.001Z"
+      },
+      "lastEditedBy": 512,
+      "lastEditedAt": "2026-11-13T18:49:27.001Z"
+    }
+  },
+  "studentProfiles": {
+    "40002": {
+      "band": "A",
+      "strategies": [
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": {
+        "codes": [
+          "extraTime50",
+          "reader",
+          "separateRoom"
+        ],
+        "notes": "Reader for all papers except English Language reading sections."
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40005": {
+      "band": "B",
+      "strategies": [
+        "Offer a movement break if focus drops part way through.",
+        "Seat within the front two rows; sightline to the board must stay clear.",
+        "Provide a printed task list rather than verbal-only instructions."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40007": {
+      "band": "C",
+      "strategies": [
+        "Check understanding in writing rather than by asking aloud in front of peers.",
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40008": {
+      "band": null,
+      "strategies": [],
+      "examArrangements": {
+        "codes": [
+          "colouredOverlay",
+          "largeFont"
+        ],
+        "notes": ""
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40010": {
+      "band": "D",
+      "strategies": [
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40014": {
+      "band": "A",
+      "strategies": [
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": {
+        "codes": [
+          "bilingualDict"
+        ],
+        "notes": "Prefers a seat near the front of the hall. Rest breaks taken outside the room."
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40017": {
+      "band": "B",
+      "strategies": [
+        "Give instructions one step at a time and check back before moving on.",
+        "Avoid seating directly beside the door or a window.",
+        "Check understanding in writing rather than by asking aloud in front of peers."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40018": {
+      "band": null,
+      "strategies": [
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40019": {
+      "band": "C",
+      "strategies": [
+        "Provide a printed task list rather than verbal-only instructions.",
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40020": {
+      "band": null,
+      "strategies": [],
+      "examArrangements": {
+        "codes": [
+          "extraTime25",
+          "scribe",
+          "smallerHall"
+        ],
+        "notes": ""
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40022": {
+      "band": "D",
+      "strategies": [
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40026": {
+      "band": "A",
+      "strategies": [
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": {
+        "codes": [
+          "extraTime25"
+        ],
+        "notes": "Reader for all papers except English Language reading sections."
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40029": {
+      "band": "B",
+      "strategies": [
+        "Offer a movement break if focus drops part way through.",
+        "Seat within the front two rows; sightline to the board must stay clear.",
+        "Provide a printed task list rather than verbal-only instructions."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40031": {
+      "band": "C",
+      "strategies": [
+        "Check understanding in writing rather than by asking aloud in front of peers.",
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40032": {
+      "band": null,
+      "strategies": [],
+      "examArrangements": {
+        "codes": [
+          "extraTime25",
+          "restBreaks"
+        ],
+        "notes": ""
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40034": {
+      "band": "D",
+      "strategies": [
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40038": {
+      "band": "A",
+      "strategies": [
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": {
+        "codes": [
+          "extraTime25",
+          "wpNoSc"
+        ],
+        "notes": "Prefers a seat near the front of the hall. Rest breaks taken outside the room."
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40040": {
+      "band": null,
+      "strategies": [
+        "Seat within the front two rows; sightline to the board must stay clear.",
+        "Provide a printed task list rather than verbal-only instructions."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40041": {
+      "band": "B",
+      "strategies": [
+        "Give instructions one step at a time and check back before moving on.",
+        "Avoid seating directly beside the door or a window.",
+        "Check understanding in writing rather than by asking aloud in front of peers."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40043": {
+      "band": "C",
+      "strategies": [
+        "Provide a printed task list rather than verbal-only instructions.",
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40044": {
+      "band": null,
+      "strategies": [],
+      "examArrangements": {
+        "codes": [
+          "extraTime50",
+          "reader",
+          "separateRoom"
+        ],
+        "notes": ""
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40046": {
+      "band": "D",
+      "strategies": [
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40050": {
+      "band": "A",
+      "strategies": [
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": {
+        "codes": [
+          "colouredOverlay",
+          "largeFont"
+        ],
+        "notes": "Reader for all papers except English Language reading sections."
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40051": {
+      "band": null,
+      "strategies": [
+        "Provide a printed task list rather than verbal-only instructions.",
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40053": {
+      "band": "B",
+      "strategies": [
+        "Offer a movement break if focus drops part way through.",
+        "Seat within the front two rows; sightline to the board must stay clear.",
+        "Provide a printed task list rather than verbal-only instructions."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40055": {
+      "band": "C",
+      "strategies": [
+        "Check understanding in writing rather than by asking aloud in front of peers.",
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40056": {
+      "band": null,
+      "strategies": [],
+      "examArrangements": {
+        "codes": [
+          "bilingualDict"
+        ],
+        "notes": ""
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40058": {
+      "band": "D",
+      "strategies": [
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40062": {
+      "band": "A",
+      "strategies": [
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": {
+        "codes": [
+          "extraTime25",
+          "scribe",
+          "smallerHall"
+        ],
+        "notes": "Prefers a seat near the front of the hall. Rest breaks taken outside the room."
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40065": {
+      "band": "B",
+      "strategies": [
+        "Give instructions one step at a time and check back before moving on.",
+        "Avoid seating directly beside the door or a window.",
+        "Check understanding in writing rather than by asking aloud in front of peers."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40067": {
+      "band": "C",
+      "strategies": [
+        "Provide a printed task list rather than verbal-only instructions.",
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40068": {
+      "band": null,
+      "strategies": [],
+      "examArrangements": {
+        "codes": [
+          "extraTime25"
+        ],
+        "notes": ""
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40070": {
+      "band": "D",
+      "strategies": [
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40073": {
+      "band": null,
+      "strategies": [
+        "Give instructions one step at a time and check back before moving on.",
+        "Avoid seating directly beside the door or a window.",
+        "Check understanding in writing rather than by asking aloud in front of peers."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40074": {
+      "band": "A",
+      "strategies": [
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": {
+        "codes": [
+          "extraTime25",
+          "restBreaks"
+        ],
+        "notes": "Reader for all papers except English Language reading sections."
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40077": {
+      "band": "B",
+      "strategies": [
+        "Offer a movement break if focus drops part way through.",
+        "Seat within the front two rows; sightline to the board must stay clear.",
+        "Provide a printed task list rather than verbal-only instructions."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40079": {
+      "band": "C",
+      "strategies": [
+        "Check understanding in writing rather than by asking aloud in front of peers.",
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40080": {
+      "band": null,
+      "strategies": [],
+      "examArrangements": {
+        "codes": [
+          "extraTime25",
+          "wpNoSc"
+        ],
+        "notes": ""
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40082": {
+      "band": "D",
+      "strategies": [
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40084": {
+      "band": null,
+      "strategies": [
+        "Avoid seating directly beside the door or a window.",
+        "Check understanding in writing rather than by asking aloud in front of peers."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40086": {
+      "band": "A",
+      "strategies": [
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": {
+        "codes": [
+          "extraTime50",
+          "reader",
+          "separateRoom"
+        ],
+        "notes": "Prefers a seat near the front of the hall. Rest breaks taken outside the room."
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40089": {
+      "band": "B",
+      "strategies": [
+        "Give instructions one step at a time and check back before moving on.",
+        "Avoid seating directly beside the door or a window.",
+        "Check understanding in writing rather than by asking aloud in front of peers."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40091": {
+      "band": "C",
+      "strategies": [
+        "Provide a printed task list rather than verbal-only instructions.",
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40092": {
+      "band": null,
+      "strategies": [],
+      "examArrangements": {
+        "codes": [
+          "colouredOverlay",
+          "largeFont"
+        ],
+        "notes": ""
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40094": {
+      "band": "D",
+      "strategies": [
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40095": {
+      "band": null,
+      "strategies": [
+        "Check understanding in writing rather than by asking aloud in front of peers.",
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40098": {
+      "band": "A",
+      "strategies": [
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": {
+        "codes": [
+          "bilingualDict"
+        ],
+        "notes": "Reader for all papers except English Language reading sections."
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40101": {
+      "band": "B",
+      "strategies": [
+        "Offer a movement break if focus drops part way through.",
+        "Seat within the front two rows; sightline to the board must stay clear.",
+        "Provide a printed task list rather than verbal-only instructions."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40103": {
+      "band": "C",
+      "strategies": [
+        "Check understanding in writing rather than by asking aloud in front of peers.",
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40104": {
+      "band": null,
+      "strategies": [],
+      "examArrangements": {
+        "codes": [
+          "extraTime25",
+          "scribe",
+          "smallerHall"
+        ],
+        "notes": ""
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40106": {
+      "band": "D",
+      "strategies": [
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40110": {
+      "band": "A",
+      "strategies": [
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": {
+        "codes": [
+          "extraTime25"
+        ],
+        "notes": "Prefers a seat near the front of the hall. Rest breaks taken outside the room."
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40113": {
+      "band": "B",
+      "strategies": [
+        "Give instructions one step at a time and check back before moving on.",
+        "Avoid seating directly beside the door or a window.",
+        "Check understanding in writing rather than by asking aloud in front of peers."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40115": {
+      "band": "C",
+      "strategies": [
+        "Provide a printed task list rather than verbal-only instructions.",
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40116": {
+      "band": null,
+      "strategies": [],
+      "examArrangements": {
+        "codes": [
+          "extraTime25",
+          "restBreaks"
+        ],
+        "notes": ""
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40117": {
+      "band": null,
+      "strategies": [
+        "Offer a movement break if focus drops part way through.",
+        "Seat within the front two rows; sightline to the board must stay clear.",
+        "Provide a printed task list rather than verbal-only instructions."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40118": {
+      "band": "D",
+      "strategies": [
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40122": {
+      "band": "A",
+      "strategies": [
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": {
+        "codes": [
+          "extraTime25",
+          "wpNoSc"
+        ],
+        "notes": "Reader for all papers except English Language reading sections."
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40125": {
+      "band": "B",
+      "strategies": [
+        "Offer a movement break if focus drops part way through.",
+        "Seat within the front two rows; sightline to the board must stay clear.",
+        "Provide a printed task list rather than verbal-only instructions."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40127": {
+      "band": "C",
+      "strategies": [
+        "Check understanding in writing rather than by asking aloud in front of peers.",
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40128": {
+      "band": null,
+      "strategies": [
+        "Seat within the front two rows; sightline to the board must stay clear.",
+        "Provide a printed task list rather than verbal-only instructions."
+      ],
+      "examArrangements": {
+        "codes": [
+          "extraTime50",
+          "reader",
+          "separateRoom"
+        ],
+        "notes": ""
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40130": {
+      "band": "D",
+      "strategies": [
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40134": {
+      "band": "A",
+      "strategies": [
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": {
+        "codes": [
+          "colouredOverlay",
+          "largeFont"
+        ],
+        "notes": "Prefers a seat near the front of the hall. Rest breaks taken outside the room."
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40137": {
+      "band": "B",
+      "strategies": [
+        "Give instructions one step at a time and check back before moving on.",
+        "Avoid seating directly beside the door or a window.",
+        "Check understanding in writing rather than by asking aloud in front of peers."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40139": {
+      "band": "C",
+      "strategies": [
+        "Provide a printed task list rather than verbal-only instructions.",
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40140": {
+      "band": null,
+      "strategies": [],
+      "examArrangements": {
+        "codes": [
+          "bilingualDict"
+        ],
+        "notes": ""
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40142": {
+      "band": "D",
+      "strategies": [
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40146": {
+      "band": "A",
+      "strategies": [
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": {
+        "codes": [
+          "extraTime25",
+          "scribe",
+          "smallerHall"
+        ],
+        "notes": "Reader for all papers except English Language reading sections."
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40149": {
+      "band": "B",
+      "strategies": [
+        "Offer a movement break if focus drops part way through.",
+        "Seat within the front two rows; sightline to the board must stay clear.",
+        "Provide a printed task list rather than verbal-only instructions."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40150": {
+      "band": null,
+      "strategies": [
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40151": {
+      "band": "C",
+      "strategies": [
+        "Check understanding in writing rather than by asking aloud in front of peers.",
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40152": {
+      "band": null,
+      "strategies": [],
+      "examArrangements": {
+        "codes": [
+          "extraTime25"
+        ],
+        "notes": ""
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40154": {
+      "band": "D",
+      "strategies": [
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40158": {
+      "band": "A",
+      "strategies": [
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": {
+        "codes": [
+          "extraTime25",
+          "restBreaks"
+        ],
+        "notes": "Prefers a seat near the front of the hall. Rest breaks taken outside the room."
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40161": {
+      "band": "B",
+      "strategies": [
+        "Give instructions one step at a time and check back before moving on.",
+        "Avoid seating directly beside the door or a window.",
+        "Check understanding in writing rather than by asking aloud in front of peers."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40163": {
+      "band": "C",
+      "strategies": [
+        "Provide a printed task list rather than verbal-only instructions.",
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40164": {
+      "band": null,
+      "strategies": [],
+      "examArrangements": {
+        "codes": [
+          "extraTime25",
+          "wpNoSc"
+        ],
+        "notes": ""
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40166": {
+      "band": "D",
+      "strategies": [
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40170": {
+      "band": "C",
+      "strategies": [
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": {
+        "codes": [
+          "extraTime50",
+          "reader",
+          "separateRoom"
+        ],
+        "notes": "Reader for all papers except English Language reading sections."
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40172": {
+      "band": null,
+      "strategies": [
+        "Avoid seating directly beside the door or a window.",
+        "Check understanding in writing rather than by asking aloud in front of peers."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40173": {
+      "band": "B",
+      "strategies": [
+        "Offer a movement break if focus drops part way through.",
+        "Seat within the front two rows; sightline to the board must stay clear.",
+        "Provide a printed task list rather than verbal-only instructions."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40175": {
+      "band": "C",
+      "strategies": [
+        "Check understanding in writing rather than by asking aloud in front of peers.",
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40176": {
+      "band": null,
+      "strategies": [],
+      "examArrangements": {
+        "codes": [
+          "colouredOverlay",
+          "largeFont"
+        ],
+        "notes": ""
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40178": {
+      "band": "D",
+      "strategies": [
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40182": {
+      "band": "A",
+      "strategies": [
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": {
+        "codes": [
+          "bilingualDict"
+        ],
+        "notes": "Prefers a seat near the front of the hall. Rest breaks taken outside the room."
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40183": {
+      "band": null,
+      "strategies": [
+        "Check understanding in writing rather than by asking aloud in front of peers.",
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40185": {
+      "band": "B",
+      "strategies": [
+        "Give instructions one step at a time and check back before moving on.",
+        "Avoid seating directly beside the door or a window.",
+        "Check understanding in writing rather than by asking aloud in front of peers."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40187": {
+      "band": "C",
+      "strategies": [
+        "Provide a printed task list rather than verbal-only instructions.",
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40188": {
+      "band": null,
+      "strategies": [],
+      "examArrangements": {
+        "codes": [
+          "extraTime25",
+          "scribe",
+          "smallerHall"
+        ],
+        "notes": ""
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40190": {
+      "band": "D",
+      "strategies": [
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40194": {
+      "band": "A",
+      "strategies": [
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": {
+        "codes": [
+          "extraTime25"
+        ],
+        "notes": "Reader for all papers except English Language reading sections."
+      },
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40197": {
+      "band": "B",
+      "strategies": [
+        "Offer a movement break if focus drops part way through.",
+        "Seat within the front two rows; sightline to the board must stay clear.",
+        "Provide a printed task list rather than verbal-only instructions."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40507": {
+      "band": "B",
+      "strategies": [
+        "Provide a printed task list rather than verbal-only instructions.",
+        "Pre-warn before any change of activity.",
+        "Give instructions one step at a time and check back before moving on."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    },
+    "40511": {
+      "band": "A",
+      "strategies": [
+        "Check understanding in writing rather than by asking aloud in front of peers.",
+        "Allow a short settling period at the start of the lesson.",
+        "Offer a movement break if focus drops part way through."
+      ],
+      "examArrangements": null,
+      "source": "SEN strategies sheet (synthetic)",
+      "syncedAt": "2026-11-13T18:49:27.000Z"
+    }
+  },
+  "outOfClassVisits": {
+    "40004": [
+      {
+        "id": "t25",
+        "classId": 881,
+        "reason": "toilet",
+        "outMin": 678,
+        "inMin": 686,
+        "byUserId": 204
+      }
+    ],
+    "40008": [
+      {
+        "id": "t26",
+        "classId": 881,
+        "reason": "toilet",
+        "outMin": 609,
+        "inMin": 616,
+        "byUserId": 204
+      },
+      {
+        "id": "t27",
+        "classId": 881,
+        "reason": "nurse",
+        "outMin": 729,
+        "inMin": 735,
+        "byUserId": 317
+      }
+    ],
+    "40012": [
+      {
+        "id": "t28",
+        "classId": 881,
+        "reason": "toilet",
+        "outMin": 540,
+        "inMin": 546,
+        "byUserId": 204
+      }
+    ],
+    "40016": [
+      {
+        "id": "t29",
+        "classId": 881,
+        "reason": "toilet",
+        "outMin": 632,
+        "inMin": 637,
+        "byUserId": 204
+      }
+    ],
+    "40020": [
+      {
+        "id": "t30",
+        "classId": 902,
+        "reason": "toilet",
+        "outMin": 563,
+        "inMin": 567,
+        "byUserId": 204
+      },
+      {
+        "id": "t31",
+        "classId": 902,
+        "reason": "nurse",
+        "outMin": 683,
+        "inMin": 689,
+        "byUserId": 317
+      }
+    ],
+    "40024": [
+      {
+        "id": "t32",
+        "classId": 902,
+        "reason": "toilet",
+        "outMin": 655,
+        "inMin": 663,
+        "byUserId": 204
+      }
+    ],
+    "40028": [
+      {
+        "id": "t33",
+        "classId": 902,
+        "reason": "toilet",
+        "outMin": 586,
+        "inMin": 593,
+        "byUserId": 204
+      }
+    ],
+    "40032": [
+      {
+        "id": "t34",
+        "classId": 902,
+        "reason": "toilet",
+        "outMin": 678,
+        "inMin": 684,
+        "byUserId": 204
+      },
+      {
+        "id": "t35",
+        "classId": 902,
+        "reason": "nurse",
+        "outMin": 798,
+        "inMin": 804,
+        "byUserId": 317
+      }
+    ],
+    "40036": [
+      {
+        "id": "t36",
+        "classId": 902,
+        "reason": "toilet",
+        "outMin": 609,
+        "inMin": 614,
+        "byUserId": 204
+      }
+    ],
+    "40040": [
+      {
+        "id": "t8",
+        "classId": 745,
+        "reason": "toilet",
+        "outMin": 540,
+        "inMin": 544,
+        "byUserId": 204
+      }
+    ],
+    "40044": [
+      {
+        "id": "t9",
+        "classId": 745,
+        "reason": "toilet",
+        "outMin": 632,
+        "inMin": 640,
+        "byUserId": 204
+      },
+      {
+        "id": "t10",
+        "classId": 745,
+        "reason": "nurse",
+        "outMin": 752,
+        "inMin": 758,
+        "byUserId": 317
+      }
+    ],
+    "40048": [
+      {
+        "id": "t11",
+        "classId": 745,
+        "reason": "toilet",
+        "outMin": 563,
+        "inMin": 570,
+        "byUserId": 204
+      }
+    ],
+    "40052": [
+      {
+        "id": "t12",
+        "classId": 745,
+        "reason": "toilet",
+        "outMin": 655,
+        "inMin": 661,
+        "byUserId": 204
+      }
+    ],
+    "40056": [
+      {
+        "id": "t37",
+        "classId": 911,
+        "reason": "toilet",
+        "outMin": 586,
+        "inMin": 591,
+        "byUserId": 204
+      },
+      {
+        "id": "t38",
+        "classId": 911,
+        "reason": "nurse",
+        "outMin": 706,
+        "inMin": 712,
+        "byUserId": 317
+      }
+    ],
+    "40060": [
+      {
+        "id": "t39",
+        "classId": 911,
+        "reason": "toilet",
+        "outMin": 678,
+        "inMin": 682,
+        "byUserId": 204
+      }
+    ],
+    "40064": [
+      {
+        "id": "t40",
+        "classId": 911,
+        "reason": "toilet",
+        "outMin": 609,
+        "inMin": 617,
+        "byUserId": 204
+      }
+    ],
+    "40068": [
+      {
+        "id": "t41",
+        "classId": 911,
+        "reason": "toilet",
+        "outMin": 540,
+        "inMin": 547,
+        "byUserId": 204
+      },
+      {
+        "id": "t42",
+        "classId": 911,
+        "reason": "nurse",
+        "outMin": 660,
+        "inMin": 666,
+        "byUserId": 317
+      }
+    ],
+    "40072": [
+      {
+        "id": "t43",
+        "classId": 911,
+        "reason": "toilet",
+        "outMin": 632,
+        "inMin": 638,
+        "byUserId": 204
+      }
+    ],
+    "40076": [
+      {
+        "id": "t20",
+        "classId": 870,
+        "reason": "toilet",
+        "outMin": 563,
+        "inMin": 568,
+        "byUserId": 204
+      }
+    ],
+    "40080": [
+      {
+        "id": "t21",
+        "classId": 870,
+        "reason": "toilet",
+        "outMin": 655,
+        "inMin": 659,
+        "byUserId": 204
+      },
+      {
+        "id": "t22",
+        "classId": 870,
+        "reason": "nurse",
+        "outMin": 775,
+        "inMin": 781,
+        "byUserId": 317
+      }
+    ],
+    "40084": [
+      {
+        "id": "t23",
+        "classId": 870,
+        "reason": "toilet",
+        "outMin": 586,
+        "inMin": 594,
+        "byUserId": 204
+      }
+    ],
+    "40088": [
+      {
+        "id": "t24",
+        "classId": 870,
+        "reason": "toilet",
+        "outMin": 678,
+        "inMin": 685,
+        "byUserId": 204
+      }
+    ],
+    "40092": [
+      {
+        "id": "t44",
+        "classId": 930,
+        "reason": "toilet",
+        "outMin": 609,
+        "inMin": 615,
+        "byUserId": 204
+      },
+      {
+        "id": "t45",
+        "classId": 930,
+        "reason": "nurse",
+        "outMin": 729,
+        "inMin": 735,
+        "byUserId": 317
+      }
+    ],
+    "40096": [
+      {
+        "id": "t46",
+        "classId": 930,
+        "reason": "toilet",
+        "outMin": 540,
+        "inMin": 545,
+        "byUserId": 204
+      }
+    ],
+    "40100": [
+      {
+        "id": "t47",
+        "classId": 930,
+        "reason": "toilet",
+        "outMin": 632,
+        "inMin": 636,
+        "byUserId": 204
+      }
+    ],
+    "40104": [
+      {
+        "id": "t48",
+        "classId": 930,
+        "reason": "toilet",
+        "outMin": 563,
+        "inMin": 571,
+        "byUserId": 204
+      },
+      {
+        "id": "t49",
+        "classId": 930,
+        "reason": "nurse",
+        "outMin": 683,
+        "inMin": 689,
+        "byUserId": 317
+      }
+    ],
+    "40108": [
+      {
+        "id": "t50",
+        "classId": 930,
+        "reason": "toilet",
+        "outMin": 655,
+        "inMin": 662,
+        "byUserId": 204
+      }
+    ],
+    "40112": [
+      {
+        "id": "t51",
+        "classId": 931,
+        "reason": "toilet",
+        "outMin": 586,
+        "inMin": 592,
+        "byUserId": 204
+      }
+    ],
+    "40116": [
+      {
+        "id": "t52",
+        "classId": 931,
+        "reason": "toilet",
+        "outMin": 678,
+        "inMin": 683,
+        "byUserId": 204
+      },
+      {
+        "id": "t53",
+        "classId": 931,
+        "reason": "nurse",
+        "outMin": 798,
+        "inMin": 804,
+        "byUserId": 317
+      }
+    ],
+    "40120": [
+      {
+        "id": "t54",
+        "classId": 931,
+        "reason": "toilet",
+        "outMin": 609,
+        "inMin": 613,
+        "byUserId": 204
+      }
+    ],
+    "40124": [
+      {
+        "id": "t55",
+        "classId": 931,
+        "reason": "toilet",
+        "outMin": 540,
+        "inMin": 548,
+        "byUserId": 204
+      }
+    ],
+    "40128": [
+      {
+        "id": "t13",
+        "classId": 760,
+        "reason": "toilet",
+        "outMin": 632,
+        "inMin": 639,
+        "byUserId": 204
+      },
+      {
+        "id": "t14",
+        "classId": 760,
+        "reason": "nurse",
+        "outMin": 752,
+        "inMin": 758,
+        "byUserId": 317
+      }
+    ],
+    "40132": [
+      {
+        "id": "t15",
+        "classId": 760,
+        "reason": "toilet",
+        "outMin": 563,
+        "inMin": 569,
+        "byUserId": 204
+      }
+    ],
+    "40136": [
+      {
+        "id": "t16",
+        "classId": 760,
+        "reason": "toilet",
+        "outMin": 655,
+        "inMin": 660,
+        "byUserId": 204
+      }
+    ],
+    "40140": [
+      {
+        "id": "t17",
+        "classId": 760,
+        "reason": "toilet",
+        "outMin": 586,
+        "inMin": 590,
+        "byUserId": 204
+      },
+      {
+        "id": "t18",
+        "classId": 760,
+        "reason": "nurse",
+        "outMin": 706,
+        "inMin": 712,
+        "byUserId": 317
+      }
+    ],
+    "40144": [
+      {
+        "id": "t19",
+        "classId": 760,
+        "reason": "toilet",
+        "outMin": 678,
+        "inMin": 686,
+        "byUserId": 204
+      }
+    ],
+    "40148": [
+      {
+        "id": "t56",
+        "classId": 961,
+        "reason": "toilet",
+        "outMin": 609,
+        "inMin": 616,
+        "byUserId": 204
+      }
+    ],
+    "40152": [
+      {
+        "id": "t57",
+        "classId": 961,
+        "reason": "toilet",
+        "outMin": 540,
+        "inMin": 546,
+        "byUserId": 204
+      },
+      {
+        "id": "t58",
+        "classId": 961,
+        "reason": "nurse",
+        "outMin": 660,
+        "inMin": 666,
+        "byUserId": 317
+      }
+    ],
+    "40156": [
+      {
+        "id": "t59",
+        "classId": 961,
+        "reason": "toilet",
+        "outMin": 632,
+        "inMin": 637,
+        "byUserId": 204
+      }
+    ],
+    "40160": [
+      {
+        "id": "t60",
+        "classId": 961,
+        "reason": "toilet",
+        "outMin": 563,
+        "inMin": 567,
+        "byUserId": 204
+      }
+    ],
+    "40164": [
+      {
+        "id": "t1",
+        "classId": 640,
+        "reason": "toilet",
+        "outMin": 655,
+        "inMin": 663,
+        "byUserId": 204
+      },
+      {
+        "id": "t2",
+        "classId": 640,
+        "reason": "nurse",
+        "outMin": 775,
+        "inMin": 781,
+        "byUserId": 317
+      },
+      {
+        "id": "t66",
+        "classId": 640,
+        "reason": "toilet",
+        "outMin": 1303,
+        "inMin": null,
+        "byUserId": 204
+      }
+    ],
+    "40168": [
+      {
+        "id": "t3",
+        "classId": 640,
+        "reason": "toilet",
+        "outMin": 586,
+        "inMin": 593,
+        "byUserId": 204
+      },
+      {
+        "id": "t67",
+        "classId": 640,
+        "reason": "nurse",
+        "outMin": 1234,
+        "inMin": null,
+        "byUserId": 317
+      }
+    ],
+    "40172": [
+      {
+        "id": "t4",
+        "classId": 640,
+        "reason": "toilet",
+        "outMin": 678,
+        "inMin": 684,
+        "byUserId": 204
+      }
+    ],
+    "40176": [
+      {
+        "id": "t5",
+        "classId": 640,
+        "reason": "toilet",
+        "outMin": 609,
+        "inMin": 614,
+        "byUserId": 204
+      },
+      {
+        "id": "t6",
+        "classId": 640,
+        "reason": "nurse",
+        "outMin": 729,
+        "inMin": 735,
+        "byUserId": 317
+      }
+    ],
+    "40180": [
+      {
+        "id": "t7",
+        "classId": 640,
+        "reason": "toilet",
+        "outMin": 540,
+        "inMin": 544,
+        "byUserId": 204
+      }
+    ],
+    "40184": [
+      {
+        "id": "t61",
+        "classId": 990,
+        "reason": "toilet",
+        "outMin": 632,
+        "inMin": 640,
+        "byUserId": 204
+      }
+    ],
+    "40188": [
+      {
+        "id": "t62",
+        "classId": 990,
+        "reason": "toilet",
+        "outMin": 563,
+        "inMin": 570,
+        "byUserId": 204
+      },
+      {
+        "id": "t63",
+        "classId": 990,
+        "reason": "nurse",
+        "outMin": 683,
+        "inMin": 689,
+        "byUserId": 317
+      }
+    ],
+    "40192": [
+      {
+        "id": "t64",
+        "classId": 990,
+        "reason": "toilet",
+        "outMin": 655,
+        "inMin": 661,
+        "byUserId": 204
+      }
+    ],
+    "40196": [
+      {
+        "id": "t65",
+        "classId": 990,
+        "reason": "toilet",
+        "outMin": 586,
+        "inMin": 591,
+        "byUserId": 204
+      }
+    ]
+  }
+}

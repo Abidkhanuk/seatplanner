@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Seat Planner">
+  <!-- A plain mark for the demo: a room seen from above, board at the top, two rows of desks. -->
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#1c2540"/>
+  <rect x="14" y="11" width="36" height="4" rx="2" fill="#c9a64b"/>
+  <g fill="#fffdf6">
+    <rect x="13" y="23" width="11" height="9" rx="2"/>
+    <rect x="26.5" y="23" width="11" height="9" rx="2"/>
+    <rect x="40" y="23" width="11" height="9" rx="2"/>
+    <rect x="13" y="38" width="11" height="9" rx="2"/>
+    <rect x="26.5" y="38" width="11" height="9" rx="2"/>
+    <rect x="40" y="38" width="11" height="9" rx="2" fill="#a4421b"/>
+  </g>
+</svg>

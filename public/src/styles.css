@@ -1,0 +1,1411 @@
+/* App colours, every one derived from the house tokens in
+   src/vendor/tokens.css. No raw values below this block — that is the rule
+   another app states for its own styling, and following it is what lets a
+   palette change upstream reach this app at all. */
+:root {
+  --bg:     var(--paper);
+  --panel:  var(--paper-card);
+  /* --ink-soft, not --ink-faint: faint is a decorative grey and lands at
+     2.7:1 on paper, which the old zinc --muted only just cleared either
+     (4.4:1). Soft clears 6.3:1. Faint is kept for non-text furniture below. */
+  --muted:  var(--ink-soft);
+  --line:   var(--rule);
+  --accent: var(--ink);                 /* primary buttons, per another app */
+  --accent-hover: var(--slate);
+  --hover:  color-mix(in srgb, var(--rule-soft) 45%, var(--paper-card));
+
+  /* Furniture, tinted by footprint: the bigger the desk, the deeper the tone,
+     so a table reads as a table without counting its cells. Gold is the
+     house's warm accent and the nearest thing it has to the orange this
+     replaces. Pale fills with dark ink rather than saturated fills with white
+     text — a rotated desk overflows its cell past ~20 degrees. */
+  --desk-1: color-mix(in srgb, var(--gold) 16%, var(--paper-card));
+  --desk-2: color-mix(in srgb, var(--gold) 30%, var(--paper-card));
+  --desk-4: color-mix(in srgb, var(--gold) 46%, var(--paper-card));
+  --desk-1-line: color-mix(in srgb, var(--gold) 45%, var(--paper-card));
+  --desk-2-line: color-mix(in srgb, var(--gold) 62%, var(--paper-card));
+  --desk-4-line: color-mix(in srgb, var(--gold) 80%, var(--paper-card));
+  --desk-ink: var(--ink);
+
+  /* Seating chart: a taken seat is warm, an empty one stays neutral. */
+  --seat-taken: var(--desk-1);
+  --seat-taken-line: var(--desk-1-line);
+  --seat-taken-hover: var(--desk-2);
+  --seat-free-hover: color-mix(in srgb, var(--gold) 7%, var(--paper-card));
+
+  /* Support bands: the four house accents, one each. Ink was the tempting
+     fourth (gold is also the furniture tint) but ink and slate are both hue
+     225 and would have differed only in lightness — at 12px that is not a
+     distinction. Gold keeps a real hue gap; it is too light for white text, so
+     that chip alone takes ink instead, which is a second distinguishing
+     channel rather than a compromise. */
+  --band-a: var(--burgundy);
+  --band-b: var(--moss);
+  --band-c: var(--slate);
+  --band-d: var(--gold);
+
+  /* The teacher desk stays out of the accents entirely — those are spoken for
+     by bands and furniture. A cool neutral reads as a different category of
+     furniture without claiming a category colour. */
+  --desk-teacher: color-mix(in srgb, var(--ink-faint) 26%, var(--paper-card));
+  --desk-teacher-line: var(--ink-faint);
+  --desk-teacher-ink: var(--ink-soft);
+}
+
+* { box-sizing: border-box; }
+
+/* Reserve the scrollbar's width whether or not one is showing. Fit measures the
+   plan and then sizes cells to it; without this, a chart tall enough to need a
+   vertical scrollbar loses ~15px of width AFTER the measurement, and the cells
+   it just computed no longer fit — giving a horizontal scrollbar as well. */
+html { scrollbar-gutter: stable; }
+
+/* Gold focus ring, as ui/base.css defines it. */
+:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+header h1 { margin: 0; font-size: 1.05rem; }
+/* The app's mark, on both faces of the header. Decorative: the title beside
+   it already says what this is. */
+header .crest { width: 40px; height: 40px; flex: none; }
+
+/* Headings are serif house-wide (ui/base.css). Sizes stay as they were — this
+   app's headings are small and inline with controls, not display type. */
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+main { padding: 1.25rem; }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.toolbar label { font-size: 0.85rem; color: var(--muted); }
+
+/* The class filters are secondary to the cards below them, so they sit low. */
+#view-classes .toolbar { gap: 0.45rem; }
+#view-classes .toolbar select,
+#view-classes .toolbar button {
+  font-size: 0.82rem;
+  padding: 0.15rem 0.4rem;
+  line-height: 1.3;
+}
+
+select, button, input[type="number"] {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  color: var(--ink);
+}
+button { cursor: pointer; }
+button:hover { background: var(--hover); }
+button.primary { background: var(--accent); color: var(--paper-card); border-color: var(--accent); }
+button.primary:hover { background: var(--accent-hover); }
+input[type="number"] { width: 4.5rem; }
+
+.hint { font-size: 0.85rem; color: var(--muted); margin: 0 0 1rem; }
+.count { font-size: 0.85rem; color: var(--muted); }
+
+/* ---- the grid ---- */
+
+.editor {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(var(--rows), var(--cell));
+  grid-template-columns: repeat(var(--cols), var(--cell));
+  gap: var(--gap);
+  padding: var(--gap);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  width: max-content;
+  max-width: 100%;
+  overflow: auto;
+  touch-action: none;   /* pointer drag, not scroll */
+}
+
+.cell {
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  padding: 0;
+  cursor: copy;
+}
+.cell:hover { background: var(--hover); border-color: var(--rule); }
+
+.desk {
+  grid-row: calc(var(--r) + 1);
+  grid-column: calc(var(--c) + 1);
+  background: var(--desk-4);
+  border: 1px solid var(--desk-4-line);
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  user-select: none;
+  color: var(--desk-ink);
+  font-size: 0.8rem;
+}
+.desk.dragging {
+  cursor: grabbing;
+  z-index: 10;
+  box-shadow: var(--shadow-lg);
+  opacity: 0.92;
+}
+.desk-num { pointer-events: none; }
+
+/* Footprint tint. The base rule above is the DEEPEST tone deliberately, so a
+   footprint with no rule here reads as "big" rather than as a single. */
+.desk[data-seats="1"] { background: var(--desk-1); border-color: var(--desk-1-line); }
+.desk[data-seats="2"] { background: var(--desk-2); border-color: var(--desk-2-line); }
+/* After the footprint tints, so kind wins over size at equal specificity. */
+.desk[data-kind="teacher"] {
+  background: var(--desk-teacher);
+  border-color: var(--desk-teacher-line);
+  color: var(--desk-teacher-ink);
+}
+.editor .desk { overflow: hidden; }               /* never spill onto a neighbour */
+.desk > .desk-label { font-size: 0.5rem; }        /* fixed 44px cell in here */
+
+/* The plan IS the room: its frame is the walls, and the board is written
+   inside it along one of them — a heavier wall, a strip of margin, and small
+   text centred on it — rather than a separate box outside the room.
+
+   The grid inside keeps its own padding but loses its frame. The layout
+   editor's drag maths measures from the grid, not the plan, so the strip
+   costs it nothing. */
+.plan {
+  --band: 1.9rem;                        /* the strip along the board wall */
+  --wall: 3px solid var(--ink-faint);
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+.plan.edge-top    { padding-top: var(--band);    border-top: var(--wall); }
+.plan.edge-bottom { padding-bottom: var(--band); border-bottom: var(--wall); }
+.plan.edge-left   { padding-left: var(--band);   border-left: var(--wall); }
+.plan.edge-right  { padding-right: var(--band);  border-right: var(--wall); }
+.plan > .editor,
+.plan > #grid > .editor { border: 0; background: transparent; border-radius: 0; }
+
+.board {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  user-select: none;
+}
+.plan.edge-top .board    { top: 0;    left: 0; right: 0;  height: var(--band); }
+.plan.edge-bottom .board { bottom: 0; left: 0; right: 0;  height: var(--band); }
+/* Sideways walls read top to bottom — both of them, so neither is upside down. */
+.plan.edge-left .board   { left: 0;   top: 0;  bottom: 0; width: var(--band); writing-mode: vertical-rl; }
+.plan.edge-right .board  { right: 0;  top: 0;  bottom: 0; width: var(--band); writing-mode: vertical-rl; }
+
+/* Desk layout only: the board can be dragged to any wall. While it is, the
+   wall it would land on lights up. */
+#board-marker { cursor: grab; }
+#board-marker:hover { color: var(--ink); }
+.plan.moving-board #board-marker { cursor: grabbing; color: var(--ink); }
+.plan[data-target="top"]    { box-shadow: inset 0 4px 0 var(--gold); }
+.plan[data-target="bottom"] { box-shadow: inset 0 -4px 0 var(--gold); }
+.plan[data-target="left"]   { box-shadow: inset 4px 0 0 var(--gold); }
+.plan[data-target="right"]  { box-shadow: inset -4px 0 0 var(--gold); }
+
+/* ---- tabs ---- */
+
+.tabs { margin-left: auto; display: flex; gap: 0.4rem; }
+.tab {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.7rem;
+  font-size: 0.85rem;
+}
+/* The tab you're on wears the same burgundy as Change seating, so the header's
+   "where am I" and the page's main action read as one colour. */
+.tab.active { background: var(--burgundy); color: var(--paper-card); border-color: var(--burgundy); }
+
+/* ---- seating view ---- */
+
+/* Grid, not flex: the plan column has to consume whatever width is left, and a
+   flex item sized to max-content never does. The roster keeps its own column. */
+.seating {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+@media (max-width: 880px) {
+  .seating { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* The left column: the Students card, then the owner's seating actions. */
+.side { display: grid; gap: 0.75rem; width: 15rem; }
+
+.roster {
+  width: 15rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+}
+.roster-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 0.5rem;
+}
+.students { list-style: none; margin: 0; padding: 0; max-height: 22rem; overflow: auto; }
+.students li { margin-bottom: 0.25rem; }
+.students .empty { color: var(--muted); font-size: 0.85rem; padding: 0.4rem; }
+.students .empty-hint { display: block; margin-top: 0.35rem; font-size: 0.8rem; }
+.students .empty-hint strong { color: var(--burgundy); }
+
+.student {
+  width: 100%;
+  /* Name hard left, band hard right — flex rather than an inline chip, so the
+     badges line up down the column instead of stepping in and out with each
+     name's length. */
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-align: left;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid transparent;
+  background: var(--hover);
+}
+.student-name { flex: 1; min-width: 0; }
+.student:hover { background: var(--bg); }
+.student.sel { background: var(--accent); color: var(--paper-card); border-color: var(--accent); }
+
+/* ---- student profile card ---- */
+
+/* Shown in place of the class list while a student is selected. Band and
+   strategies are read-only reference; the out-of-class action is the one
+   write this card carries. */
+/* Framed and lifted, so it reads as a card about one student rather than more
+   of the panel — the panel's own hairline border was too quiet to tell them
+   apart. */
+.profile {
+  display: grid; justify-items: center; gap: 0.4rem; text-align: center;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-md);
+  background: var(--paper-card);
+  box-shadow: var(--shadow-md);
+  padding: 0.6rem 0.75rem 0.85rem;
+}
+/* The only way back to the class list, so it reads as a button, not a footnote.
+   Top-right, where people look to dismiss a card. */
+.profile-back {
+  justify-self: end;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.3rem 0.8rem;
+}
+.profile-back:hover { background: var(--hover); border-color: var(--ink-faint); }
+.profile .avatar {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1.5px var(--rule);
+}
+.profile .avatar[data-placeholder] { opacity: 0.95; }
+/* A photo shows whole on the card, upright at the MIS photo's own 85 x 120.
+   The placeholder keeps the 72px circle above. */
+.profile .avatar:not([data-placeholder]) {
+  width: auto;
+  height: 120px;
+  aspect-ratio: auto;
+  border-radius: 6px;
+  object-fit: contain;
+}
+.profile-name { font-weight: 600; margin: 0; }
+.profile-band {
+  display: flex; align-items: center; gap: 0.4rem;
+  margin: 0; font-size: 0.8rem; color: var(--muted);
+}
+/* Collapsed by default. The count is the indicator — you can see there is
+   something to read without it being on screen. */
+.disclosure {
+  justify-self: stretch;
+  display: flex; align-items: center; gap: 0.4rem;
+  padding: 0.35rem 0.4rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+  text-align: left;
+}
+.disclosure:hover:not(:disabled) { background: var(--hover); }
+.disclosure:disabled { cursor: default; opacity: 0.65; }
+.disclosure-label { flex: 1; }
+.disclosure-count {
+  font-size: 0.72rem;
+  color: var(--muted);
+  background: var(--hover);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.05rem 0.4rem;
+}
+.disclosure.open .disclosure-count { background: none; }
+.chev { color: var(--muted); font-size: 0.7rem; }
+
+.strategies, .visits, .arrangements {
+  justify-self: stretch;
+  text-align: left;
+  margin: 0 0 0.2rem;
+  font-size: 0.8rem;
+  display: grid; gap: 0.35rem;
+}
+.strategies, .arrangements { padding-left: 1rem; }
+.arrangements:empty { display: none; }            /* notes but no arrangements */
+.arrangement-notes {
+  justify-self: stretch;
+  text-align: left;
+  margin: 0 0 0.3rem;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  white-space: pre-line;                           /* keep the sheet's line breaks */
+  background: var(--hover);
+  border-radius: var(--radius-sm);
+}
+.visits { list-style: none; padding: 0 0.4rem; }
+.visits li { display: flex; justify-content: space-between; gap: 0.5rem; }
+.visit-mins { color: var(--muted); font-size: 0.75rem; }
+.no-return { color: var(--burgundy); font-size: 0.75rem; font-weight: 600; }
+.profile-empty {
+  justify-self: stretch;
+  text-align: left;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin: 0.4rem 0 0;
+}
+
+.roster-foot { display: flex; gap: 0.4rem; margin-top: 0.6rem; }
+.roster-foot button { flex: 1; font-size: 0.8rem; padding: 0.35rem; }
+
+.seat {
+  position: relative;          /* the label fills it, so a corner is a corner */
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  gap: 0;
+  padding: 2px;
+  cursor: pointer;
+  overflow: hidden;
+}
+.seat.free {
+  background: transparent;
+  border: 1px dashed var(--line);
+  color: var(--rule);
+}
+.seat.free:hover {
+  background: var(--seat-free-hover);
+  border-color: var(--desk-1-line);
+  color: var(--muted);
+}
+.seat.taken {
+  background: var(--seat-taken);
+  border: 1px solid var(--seat-taken-line);
+  color: var(--desk-ink);
+}
+.seat.taken:hover { background: var(--seat-taken-hover); }
+.seat.sel { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* The avatar slot. Sized from the cell so it scales with the chart, and left
+   round regardless of the source image's shape — a photo cropped to a circle
+   sits better among round band chips than a square one. This half-seat circle
+   is the placeholder's size, and the size on paper; a real photo on screen
+   follows seat look F (below, before the print rules). */
+.seat .avatar {
+  width: clamp(16px, calc(var(--seat-cell, 56px) * 0.5), 60px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 0 0 1.5px var(--seat-taken);   /* lift it off the desk fill */
+}
+/* A photo is cropped to the face: MIS portraits are head and shoulders, and
+   centred cropping put the circle on the chin. */
+.seat .avatar:not([data-placeholder]) { object-position: 50% 18%; }
+
+/* Full colour — no filter. The placeholder's disc was recoloured off blue in
+   the asset itself (hue 207 was 17 degrees from Band A's, the same blue
+   family), so it no longer needs muting to stay out of the chips' way. */
+.seat .avatar[data-placeholder] {
+  opacity: 0.95;
+}
+/* A name must never be clipped. It may break anywhere (a 19-letter surname is
+   wider than a small seat), keeps 3px clear of the seat's sides, and its size
+   (set below, from the cell) can be scaled down by --nm-scale, never below 7px.
+   src/ui/fit-names.js decides how far each seat steps down. */
+.seat .nm {
+  line-height: 1.1;
+  text-align: center;
+  opacity: 0.75;
+  overflow-wrap: anywhere;
+  padding-inline: 3px;
+}
+.seat .plus { font-size: 1.1rem; }
+
+/* ---- support bands ---- */
+
+.band {
+  display: inline-grid;
+  place-items: center;
+  width: var(--band-size, 15px);
+  height: var(--band-size, 15px);
+  border-radius: 50%;
+  font-size: calc(var(--band-size, 15px) * 0.7);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--paper-card);
+  background: var(--ink-faint);
+}
+.band-A { background: var(--band-a); }
+.band-B { background: var(--band-b); }
+.band-C { background: var(--band-c); }
+.band-D { background: var(--band-d); color: var(--ink); }   /* gold needs dark ink */
+
+/* On a seat the chip sits in the top-right corner rather than beside the name:
+   the name moves with its own length and wraps, but a corner is in the same
+   place on all thirty desks, so the eye scans one spot. It lives INSIDE
+   .label, which carries the inverse rotation — placed on .seat it would swing
+   to the bottom-left on a desk turned 180 degrees. */
+.seat .band {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  --band-size: clamp(10px, calc(var(--seat-cell, 56px) * 0.21), 20px);
+  box-shadow: 0 0 0 1.5px var(--seat-taken);
+}
+/* On a desk turned an odd multiple of 45° (45°, 135°…; seating-view.js marks
+   it data-diag) the seat shows as a diamond, and the label's top-right corner
+   is outside it: the chip was cut off. The owner's ruling (13 Nov 2026) is
+   that the chip stays inside the seat. Putting it at the seat's top point,
+   centred, as high as the diamond allows with the whole circle 2px inside
+   both upper sides, is an implementation choice awaiting his look, not part
+   of the ruling. The calc is only right at those 45° steps. With s the seat's
+   short side (the cell less its two 1px borders) and b the chip, the top
+   point is s/√2 above the centre and the circle's centre at most
+   s/√2 − √2(b/2 + 2px), so its top edge is at
+   50% − 0.7071s + 0.2071b + 2.83px. Applies on screen and on paper alike;
+   fit-names.js seatChipProblems checks it. */
+.deskgroup[data-diag] .seat .band {
+  right: auto;
+  left: calc(50% - var(--band-size) / 2);
+  top: calc(50% - (var(--seat-cell, 56px) - 2px) * 0.7071 + var(--band-size) * 0.2071 + 2.83px);
+}
+
+/* In the Unseated list it reads inline, before the name — that list is where
+   you decide who to seat where, so the band has to be visible before the
+   student ever reaches a desk. */
+.student .band {
+  --band-size: 14px;
+  flex: none;
+}
+.student.sel .band { box-shadow: 0 0 0 1px var(--paper-card); }
+
+
+/* ---- teacher desk ---- */
+
+/* In the chart it is furniture, not a seat: no pointer, no hover, and nothing
+   inside it matching .seat, so a dragged student can't be dropped on it. */
+.deskgroup.teacher {
+  display: grid;
+  /* ONE cell, not one per footprint column. .deskgroup templates a track per
+     seat, which on a 2x1 dropped the single label into the left-hand track and
+     centred it there — reading as left-aligned across the desk. */
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  place-items: center;
+  background: var(--desk-teacher);
+  border: 1px solid var(--desk-teacher-line);
+  border-radius: var(--radius-sm);
+  color: var(--desk-teacher-ink);
+  cursor: default;
+  overflow: hidden;
+}
+
+/* Same rule as a student's name: the desk is furniture and turns, but a label
+   is a label, so it carries the inverse rotation and stays screen-upright.
+   Sized from the cell so it still fits a desk only one cell wide — an end-on
+   1x2 against a side wall is the tightest case, and it must not need
+   sideways text to survive. */
+.desk-label {
+  font-size: clamp(6px, calc(var(--seat-cell, 56px) * 0.15), 13px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0.9;
+  pointer-events: none;
+  transform: rotate(calc(-1 * var(--rot, 0deg)));
+}
+
+
+.notice {
+  margin: 0 0 0.5rem;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--burgundy);
+  background: var(--gold-soft);
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  border-radius: var(--radius-sm);
+}
+
+
+.role {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.role.owner { background: var(--moss-soft); border-color: color-mix(in srgb, var(--moss) 35%, transparent); color: var(--moss); }
+.role.cover { background: var(--gold-soft); border-color: color-mix(in srgb, var(--gold) 45%, transparent); color: var(--burgundy); }
+
+/* Moving seats is a deliberate mode, so it should look like one: the plan is
+   framed while it's on, and nothing is framed the rest of the time. Burgundy,
+   not gold — the desks are gold-tinted, so a gold frame vanished against them.
+   The button that enters the mode wears the same colour, tying the two. */
+#move-seats {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  color: var(--paper-card);
+  font-weight: 600;
+}
+#move-seats:hover { background: color-mix(in srgb, var(--burgundy) 85%, var(--ink)); }
+
+/* Above the Students card. Change seating takes the full row; while arranging,
+   Save (three quarters) and Cancel (one quarter) share one row, so the card
+   doesn't move down. Cancel is set apart by being unfilled and muted. */
+.seat-actions {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 0.4rem;
+  justify-items: center;
+}
+.seat-actions[hidden] { display: none; }
+.seat-actions #move-seats,
+.seat-actions #seating-status { grid-column: 1 / -1; }
+.seat-actions #move-seats,
+.seat-actions #save-seating,
+.seat-actions #cancel-move {
+  justify-self: stretch;
+  font-size: 0.95rem;
+  padding: 0.6rem 0.8rem;
+}
+.seat-actions #cancel-move { padding-inline: 0.2rem; min-width: 0; }
+.seat-actions #save-seating:disabled { font-weight: 600; }
+.seat-actions #cancel-move {
+  background: transparent;
+  color: var(--muted);
+}
+.seat-actions #cancel-move:hover { background: var(--hover); color: var(--ink); }
+.seat-actions [hidden] { display: none; }
+
+/* A failed save, beside the button that failed: red and heavy, not muted. */
+.count.save-error { color: var(--burgundy); font-weight: 700; }
+
+/* Save (seating and layout) is the one action that must never be missed, so
+   with unsaved changes it is red and heavy. With nothing to save it is plainly
+   inert — an outline, not a paler red that might still read as "press me". */
+button.save:not(:disabled) {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  color: var(--paper-card);
+  font-weight: 700;
+  box-shadow: 0 0 0 3px var(--burgundy-soft), var(--shadow-sm);
+}
+button.save:not(:disabled):hover { background: color-mix(in srgb, var(--burgundy) 85%, var(--ink)); }
+button.save:disabled {
+  background: var(--panel);
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: default;
+}
+.seating.arranging .plan {
+  outline: 5px dashed var(--burgundy);
+  outline-offset: 4px;
+}
+.arrange-hint { margin: 0 0 0.5rem; font-size: 0.78rem; }
+
+/* Out of the room: the seat shows only how long, big and centred. Plain card
+   rather than the warm taken tint, with a burgundy edge, so an out seat reads
+   as different at a glance across the room. The name is on hover. */
+.seat.out,
+.seat.out:hover {
+  background: var(--paper-card);
+  border-color: var(--burgundy);
+}
+.seat.out .out-timer {
+  font-size: clamp(10px, calc(var(--seat-cell, 56px) * 0.3), 28px);
+  font-weight: 700;
+  color: var(--burgundy);
+}
+
+/* ---- out-of-class action, on the profile card ---- */
+
+.out-action {
+  justify-self: stretch;
+  display: flex; align-items: center; gap: 0.4rem;
+  margin: 0.2rem 0 0.4rem;
+  padding: 0.4rem;
+  border-radius: var(--radius-sm);
+  background: var(--hover);
+  font-size: 0.8rem;
+}
+/* Fixed-width digits, so a ticking timer doesn't jitter the text beside it. */
+.out-timer { font-variant-numeric: tabular-nums; }
+.out-action .out-timer { font-size: 1.1rem; font-weight: 700; color: var(--burgundy); }
+
+/* Burgundy to match the out badge on the seat: same colour, same meaning. */
+.out-icon { display: inline-flex; color: var(--burgundy); flex: none; }
+
+/* Hidden visually, still read aloud — the icon alone says nothing to a screen
+   reader. */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.out-action select { flex: 1; }
+.out-action.out-now { background: var(--gold-soft); flex-direction: column; align-items: stretch; gap: 0.3rem; }
+.out-action.out-now p { margin: 0; }
+.out-now-line { display: flex; justify-content: space-between; align-items: baseline; gap: 0.4rem; }
+.out-action.out-now button { font-size: 0.78rem; padding: 0.3rem; }
+
+#out-count { color: var(--burgundy); font-weight: 600; }
+
+.attrib { font-size: 0.75rem; color: var(--muted); margin: 0.5rem 0 0; }
+
+
+.results {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  max-width: 34rem;
+  max-height: 14rem;
+  overflow: auto;
+}
+.results li + li { margin-top: 0.2rem; }
+.results button {
+  width: 100%;
+  text-align: left;
+  border: 1px solid transparent;
+  background: var(--hover);
+  font-size: 0.85rem;
+  padding: 0.4rem 0.55rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+.results button:hover { background: var(--bg); }
+.results .who { color: var(--muted); font-size: 0.78rem; }
+.results .tag {
+  margin-left: auto;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.results .none { font-size: 0.85rem; color: var(--muted); padding: 0.4rem; }
+
+/* Rotation is visual only — a desk still occupies the same cells. Only the desk
+   rotates: in the seating chart the seats sit INSIDE a rotating .deskgroup, so
+   rotating them too compounded it (a 45° desk rendered at 90°). */
+.desk { transform: rotate(var(--rot, 0deg)); }
+.desk { transition: transform 90ms ease-out; }
+.desk.sel { outline: 2px solid var(--accent); outline-offset: 2px; }
+.desk.dragging { transition: none; }
+
+/* ---- class cards (landing page) ---- */
+
+.grid-title { font-size: 0.95rem; margin: 0 0 0.6rem; }
+
+/* The title row: the title, what the last move did, and Back to A–Z at the
+   right (shown only while the teacher has their own order saved). */
+.grid-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 60rem;
+  margin: 0 0 0.6rem;
+}
+.grid-head .grid-title { margin: 0; }
+.grid-head #reorder-status { order: 2; }
+.grid-head #reorder-az { order: 3; margin-left: auto; }
+@media (max-width: 600px) { .grid-head { flex-wrap: wrap; } }
+button.quiet {
+  font-size: 0.8rem;
+  padding: 0.25rem 0.6rem;
+  background: none;
+  color: var(--muted);
+}
+button.quiet:hover { background: var(--hover); color: var(--ink); }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.75rem;
+  max-width: 60rem;
+}
+
+.card {
+  text-align: left;
+  font: inherit;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.card:hover { border-color: var(--ink-faint); background: var(--hover); }
+
+/* My classes in the teacher's own order (V1 Handle, owner 15 Nov 2026). With
+   two or more of their own classes, a card is a frame holding two buttons: the
+   card itself (opens the class, no frame of its own) and a grip in its
+   top-right corner that drags it, or moves it with the arrow keys. The grip
+   alone takes the touch: the rest of the card still scrolls a phone's page. */
+.card-grid { position: relative; }
+.card.has-grip { display: block; position: relative; padding: 0; cursor: default; }
+.card-open {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.85rem;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+}
+.card-open:hover { background: transparent; }
+.card.has-grip .card-top { padding-right: 1.6rem; }   /* clear of the grip */
+.card-grip {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-faint);
+  cursor: grab;
+  touch-action: none;
+}
+.card:hover .card-grip, .card-grip:focus-visible { color: var(--muted); background: var(--bg); }
+.card-grip svg { width: 14px; height: 14px; fill: currentColor; }
+/* While dragged: lifted out of the grid, following the pointer; a dashed slot
+   shows where it will land. */
+.card.moving {
+  position: absolute;
+  z-index: 5;
+  margin: 0;
+  box-shadow: var(--shadow-lg);
+  border-color: var(--ink-faint);
+  background: var(--panel);
+  transform: rotate(1.2deg);
+}
+.card.moving .card-grip { cursor: grabbing; }
+.card-slot {
+  border: 2px dashed var(--ink-faint);
+  border-radius: var(--radius-md);
+  background: var(--hover);
+}
+
+.card-top { display: flex; align-items: baseline; gap: 0.5rem; }
+.card-name { font-weight: 600; }
+.card-code { color: var(--muted); font-size: 0.78rem; }
+.card-meta { color: var(--muted); font-size: 0.8rem; }
+
+.card-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+.card-bar span { display: block; height: 100%; background: var(--slate); }
+
+.card-tags { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-top: 0.1rem; }
+.card-tags .role { font-size: 0.65rem; }
+
+.empty-state {
+  color: var(--muted);
+  font-size: 0.88rem;
+  background: var(--panel);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  max-width: 34rem;
+}
+
+/* The header's left side while a class is open: who and where, then its
+   actions. Wraps rather than crowding the tabs on a narrow screen. */
+.class-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.7rem;
+  min-width: 0;
+}
+.class-head[hidden] { display: none; }
+header .class-title { font-size: 1.05rem; margin: 0; }
+.class-meta { font-size: 0.85rem; color: var(--muted); }
+
+/* A phone: the header stacks instead of squeezing. Crest and class title on
+   the first row (the title wraps to two lines at most), room · teacher and
+   "N out" beneath the title, then the tabs on a row of their own. Screen only,
+   so the printed heading is untouched; nothing above 600px changes. */
+@media screen and (max-width: 600px) {
+  header { flex-wrap: wrap; }
+  .class-head { flex: 1 1 0; }
+  header .class-title {
+    flex-basis: 100%;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+  /* My classes has no tabs: an empty row would only add a gap. */
+  .class-head[hidden] ~ .tabs { display: none; }
+  .class-head:not([hidden]) ~ .tabs { flex-basis: 100%; flex-wrap: wrap; margin-left: 0; }
+}
+
+/* ---- dragging a student ---- */
+
+/* Only while arranging: a locked chart must scroll normally on a tablet, and
+   shouldn't advertise a drag it won't do. */
+.seating.arranging .seat, .seating.arranging .student { touch-action: none; }   /* drag, don't scroll */
+.seating.arranging .student { cursor: grab; }
+.seating.arranging .seat.taken { cursor: grab; }
+.seating.dragging-student .seat,
+.seating.dragging-student .student { cursor: grabbing; }
+
+.seat.drop { outline: 2px dashed var(--accent); outline-offset: 2px; }
+
+.drag-ghost {
+  position: fixed;
+  z-index: 1000;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background: var(--accent);
+  color: var(--paper-card);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  white-space: nowrap;
+}
+
+/* ---- desk layout: tools on the left, room on the right ---- */
+
+/* Same two-column shape as .seating, and the same breakpoint, so the two
+   screens of a class line up and stack together on a narrow screen. */
+.layout-work {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+@media (max-width: 880px) {
+  .layout-work { grid-template-columns: minmax(0, 1fr); }
+}
+.layout-main { min-width: 0; }
+
+.layout-tools {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.45rem;
+}
+.tools-head {
+  margin: 0.35rem 0 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-family: inherit;
+}
+.tools-head:first-child { margin-top: 0; }
+.tool-list { display: grid; gap: 0.3rem; }
+.tool-list .tool { justify-content: flex-start; width: 100%; }
+.rotate-row { display: flex; gap: 0.3rem; }
+.rotate-row button { flex: 1; }
+#rot-target { margin: 0; font-size: 0.75rem; line-height: 1.3; }
+.tools-foot {
+  margin: 0.35rem 0 0;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.tool { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; }
+.tool.active { background: var(--accent); color: var(--paper-card); border-color: var(--accent); }
+.swatch {
+  display: inline-block; height: 12px; border-radius: 3px;
+  background: var(--desk-4); border: 1px solid var(--desk-4-line);
+}
+/* Each swatch carries its own furniture tint, so the palette previews the
+   colour the desk will actually be. */
+.swatch.s1x1 { width: 12px; height: 12px;
+               background: var(--desk-1); border-color: var(--desk-1-line); }
+.swatch.s2x1 { width: 26px; height: 12px;
+               background: var(--desk-2); border-color: var(--desk-2-line); }
+.swatch.s1x2 { width: 12px; height: 26px;
+               background: var(--desk-2); border-color: var(--desk-2-line); }
+.swatch.s2x2 { width: 24px; height: 24px; }
+
+/* After the footprint swatches, so the teacher tint wins over the size tint. */
+.swatch.teacher {
+  background: var(--desk-teacher);
+  border-color: var(--desk-teacher-line);
+}
+.bar-sep {
+  width: 1px;
+  align-self: stretch;
+  background: var(--line);
+  margin: 0 0.15rem;
+}
+
+/* Desk layout's controls, all on one line: a tighter gap and narrower number
+   boxes than elsewhere, with dividers between the groups. Still wraps on a
+   narrow screen rather than running off it. */
+.layout-bar { gap: 0.45rem; }
+.layout-bar input[type="number"] { width: 3.6rem; }
+.layout-bar button, .layout-bar select { padding: 0.35rem 0.55rem; }
+#teacher-desk:disabled { opacity: 0.5; cursor: default; }
+.tool.active .swatch { border-color: color-mix(in srgb, var(--paper-card) 50%, transparent); }
+
+/* a desk occupies a w x h block of cells */
+.desk, .deskgroup {
+  grid-column: calc(var(--c) + 1) / span var(--w, 1);
+  grid-row:    calc(var(--r) + 1) / span var(--h, 1);
+}
+
+.deskgroup {
+  display: grid;
+  grid-template-columns: repeat(var(--w, 1), 1fr);
+  grid-template-rows: repeat(var(--h, 1), 1fr);
+  gap: 2px;
+  transform: rotate(var(--rot, 0deg));
+}
+.deskgroup .seat { grid-row: auto; grid-column: auto; }
+
+
+/* ---- seating size ---- */
+
+/* Seat text is derived from the cell, which the fit sets to whatever the
+   window allows, so bigger really is easier to read. Clamped at both ends so a
+   120px cell doesn't turn a name into a headline. */
+.seat { --nm-size: max(7px, calc(clamp(7px, calc(var(--seat-cell, 56px) * 0.17), 14px) * var(--nm-scale, 1))); }
+.seat .nm { font-size: var(--nm-size); }
+
+/* Steps a seat takes when its name doesn't fit (src/ui/fit-names.js): a
+   smaller picture, then a smaller one, then smaller type (--nm-scale), and
+   last the name is cut to end in "…" (that step is text, not CSS). These
+   picture steps apply to the placeholder and to paper only: a real photo on
+   screen follows seat look F below, which outranks them, and the fitter never
+   sets data-fit on a photo seat. */
+.seat[data-fit="1"] .avatar { width: clamp(14px, calc(var(--seat-cell, 56px) * 0.35), 42px); }
+.seat[data-fit="2"] .avatar { width: max(10px, calc(var(--seat-cell, 56px) * 0.22)); }
+
+/* The plan fills its column ONLY in the seating chart. The layout editor keeps
+   its natural size: that grid's drag maths is pixel-coupled to a fixed 44px
+   cell (room-editor.js), so stretching it there would misplace dropped desks. */
+.seating .plan { width: 100%; max-width: none; }
+.seating .plan .editor { width: 100%; }
+/* Once the cell hits its cap the room is narrower than the panel — centre it
+   rather than stranding it against the left edge. SAFE centre: when the room is
+   wider than the panel (a phone), plain centring splits the overflow to both
+   sides, and the left half sits at negative offsets no scrolling can reach.
+   Safe centring falls back to the start edge then. A browser without `safe`
+   drops the second line and keeps `start` — reachable, if not centred. */
+.seating .seatgrid { justify-content: start; justify-content: safe center; }
+
+/* A turned desk at the edge of the room swings out past its cells. The grid
+   pads that edge by the overhang, in cells (--reach-*, from turnedDeskReach in
+   desks.js; zero unless an edge desk is turned), so the room doesn't cut it
+   off. Seating chart only: the layout editor's grid is pixel-coupled. */
+.seating .seatgrid {
+  padding:
+    calc(var(--gap) + var(--cell) * var(--reach-t, 0))
+    calc(var(--gap) + var(--cell) * var(--reach-r, 0))
+    calc(var(--gap) + var(--cell) * var(--reach-b, 0))
+    calc(var(--gap) + var(--cell) * var(--reach-l, 0));
+}
+
+/* The desk is furniture and may be rotated; a name is a label and must stay
+   readable. One wrapper carries the inverse rotation, so the two lines stay
+   stacked rather than drifting apart along the rotated axis. */
+.seat .label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  line-height: 1.1;
+  transform: rotate(calc(-1 * var(--rot, 0deg)));
+}
+
+/* ---- seat look F: a big round photo, the name on a label below the face ----
+   (owner, 15 Nov 2026: "Yes, take F forward"). Screen only, and only on a seat
+   that is showing a real photo: on paper the picture is dropped and the name
+   prints in ink as before; a pupil with no photo keeps the placeholder look.
+   The circle is as big as the seat allows (80%) while the label covers at most
+   14% of it, and never smaller than half the seat (its size before F). The
+   label's height is 1.1 x the type x its lines (fit-names.js sets
+   data-lines="2" on a seat whose name takes two) + 4px of padding. */
+.seat {
+  --name-label: rgba(24, 18, 14, 0.62);
+  /* the label's gap to the seat's edge and its side padding: tight on a small
+     seat (text 3px from the seat's sides, as today), a little looser on a big one */
+  --label-gap: clamp(1px, calc((var(--seat-cell, 56px) - 40px) * 0.04), 3px);
+  --label-pad: clamp(2px, calc((var(--seat-cell, 56px) - 40px) * 0.05), 3px);
+}
+@media screen {
+  html:not(.printing) .seat .avatar:not([data-placeholder]) {
+    position: absolute;
+    top: 3%;
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    /* sized by HEIGHT: a seat in a double desk is a few px wider than it is tall */
+    width: auto;
+    height: clamp(50%, calc((97% - var(--label-gap) - (var(--nm-size) * 1.1 * var(--nm-lines, 1) + 4px)) / 0.86), 80%);
+    box-shadow: none;
+  }
+  html:not(.printing) .seat[data-lines="2"] { --nm-lines: 2; }
+  html:not(.printing) .seat .avatar:not([data-placeholder]) ~ .nm {
+    position: absolute;
+    left: var(--label-gap);
+    right: var(--label-gap);
+    bottom: var(--label-gap);
+    padding: 2px var(--label-pad);
+    background: var(--name-label);
+    color: #fff;
+    opacity: 1;
+    font-weight: 600;
+    border-radius: calc(var(--seat-cell, 56px) * 0.08);
+  }
+  /* the chip is drawn before the photo, so it needs lifting over it */
+  html:not(.printing) .seat .band { z-index: 1; }
+  /* A desk turned 45 degrees is a diamond: a label across the bottom would
+     stick out of it. The photo is centred and the name sits inside the circle,
+     cut to its curve (fit-names.js checks every line is inside it). */
+  html:not(.printing) .deskgroup[data-diag] .seat .avatar:not([data-placeholder]) {
+    top: 7%;
+    height: 86%;
+  }
+  html:not(.printing) .deskgroup[data-diag] .seat .avatar:not([data-placeholder]) ~ .nm {
+    left: 7%;
+    right: 7%;
+    bottom: 7%;
+    padding: 2px 12% 10%;
+    border-radius: 0;
+    clip-path: circle(calc((var(--seat-cell, 56px) - 2px) * 0.43) at 50% calc(100% - (var(--seat-cell, 56px) - 2px) * 0.43));
+  }
+  /* Extra side padding the fitter adds (data-squeeze, --nm-squeeze) only where
+     a short name would otherwise be cut, to make it take two lines
+     (fit-names.js, squeezeToTwoLines). A rule of its own, on that attribute,
+     so a seat that is not squeezed is laid out exactly as before. */
+  html:not(.printing) .deskgroup[data-diag] .seat[data-squeeze] .avatar:not([data-placeholder]) ~ .nm {
+    padding-inline: calc(12% + var(--nm-squeeze, 0px));
+  }
+}
+
+/* ---- printing a seating plan ---- */
+
+/* Things that exist only on paper: the print date, the "Not seated" line, and
+   the name of a student who is out (whose seat shows a timer on screen). */
+.print-only { display: none; }
+
+/* One landscape page: the heading, the room, and who isn't seated. Everything
+   for working on the chart goes. Ink on white — fills don't print by default
+   and photocopy badly, so seats are outlined and a band is its LETTER in a
+   ring. app.js re-fits the cell size to the page just before printing. */
+@media print {
+  @page { size: landscape; margin: 10mm; }
+  body { background: #fff; }
+  header { background: none; border: 0; padding: 0 0 4mm; }
+  main { padding: 0; }
+  .tabs, #role, #out-count, #cover-banner, .side, .notice, .out-timer,
+  .seat .avatar, .seat .plus { display: none !important; }
+  .print-only { display: block; }
+  .band.print-only { display: inline-grid; }
+  #print-date { margin-left: auto; font-size: 0.8rem; color: #000; }
+
+  .seating { display: block; }
+  .seating.arranging .plan { outline: 0; }
+  .plan { background: #fff; border-color: #000; break-inside: avoid; }
+  .board { color: #000; }
+  .seat.taken, .seat.out { background: #fff !important; border: 1px solid #333 !important; color: #000; }
+  .seat.free { border: 1px dashed #999; }
+  .seat.sel, .seat.drop { outline: 0; }
+  .seat .nm {
+    opacity: 1;
+    color: #000;
+    font-size: max(7px, calc(clamp(9px, calc(var(--seat-cell, 56px) * 0.19), 17px) * var(--nm-scale, 1)));
+  }
+  .band { background: #fff !important; color: #000 !important; border: 1px solid #000; box-shadow: none; }
+  .deskgroup.teacher { background: #fff; border: 1px solid #333; color: #000; }
+  .unseated-print { margin: 4mm 0 0; font-size: 0.85rem; color: #000; }
+}
+
+/* Seats as they will print, on screen. beforeprint runs while the screen
+   styles still apply, so app.js sets html.printing for the name fitter to
+   measure each seat as it prints: no picture or timer, an out pupil's name
+   shown, the print type size. These repeat the seat rules of the block above
+   and must stay in step with it (the print sweep checks the fit against the
+   real print rules). */
+html.printing .seat .avatar,
+html.printing .seat .out-timer,
+html.printing .seat .plus { display: none !important; }
+html.printing .seat .print-only { display: block; }
+html.printing .seat .band.print-only { display: inline-grid; }
+html.printing .seat .band { border: 1px solid #000; }
+html.printing .seat .nm {
+  font-size: max(7px, calc(clamp(9px, calc(var(--seat-cell, 56px) * 0.19), 17px) * var(--nm-scale, 1)));
+}
+
+/* ---- the sign-in gate (live site and emulators only) ---- */
+
+/* While the gate is up nothing of the app shows behind it. */
+body.gated > header, body.gated > main { display: none; }
+
+.gate {
+  max-width: 26rem;
+  margin: 12vh auto 0;
+  padding: var(--space-5) var(--space-4);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+.gate[hidden] { display: none; }
+.gate .crest { width: 64px; height: 64px; }
+.gate h1 { margin: var(--space-2) 0 var(--space-3); font-size: 1.3rem; }
+.gate-msg { margin: 0 0 var(--space-4); color: var(--muted); line-height: 1.45; }
+.gate-msg:last-child { margin-bottom: 0; }
+
+/* Who is signed in: quiet, at the right of the My classes header. */
+.who {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.who[hidden] { display: none; }
+.who-out {
+  font-size: 0.82rem;
+  padding: 0.15rem 0.4rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+@media print {
+  .who, .gate { display: none !important; }
+}
+
+/* ---- copy this layout to your other classes (owner's ruling, 16 Nov 2026: V2) ----
+   From the approved mock-ups (private/render-copy-layout/render-copy.css), app tokens only.
+   The list is a native <dialog> (D9): the title and the buttons stay in view and the
+   list scrolls between them. None of it prints. */
+#copy-dialog {
+  width: min(35rem, calc(100vw - 2rem)); max-width: none; max-height: calc(100dvh - 7rem);
+  margin: 5.5rem auto auto; padding: 0; box-sizing: border-box;
+  background: var(--panel); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 18px 50px color-mix(in srgb, var(--ink) 28%, transparent);
+}
+#copy-dialog[open] { display: flex; flex-direction: column; }
+/* A browser where ::backdrop cannot see the page's tokens still gets a veil. */
+#copy-dialog::backdrop { background: rgb(20 24 40 / 0.38); }
+#copy-dialog::backdrop { background: color-mix(in srgb, var(--ink) 38%, transparent); }
+.cp-title { margin: 0; padding: 1.25rem 1.35rem 0.35rem; font-size: 1.15rem; }
+.cp-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 1.35rem 0.2rem; overscroll-behavior: contain; }
+.cp-lead { margin: 0 0 1rem; font-size: 0.9rem; color: var(--muted); line-height: 1.45; }
+.cp-group-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);
+  padding: 0 0 0.4rem; border-bottom: 1px solid var(--line);
+}
+.cp-all { display: flex; flex: none; gap: 0.35rem; text-transform: none; letter-spacing: 0; }
+.cp-all button { padding: 0.2rem 0.6rem; font-size: 0.8rem; white-space: nowrap; }
+.cp-list { display: grid; }
+.cp-others { margin-top: 0.4rem; border-top: 1px solid var(--line); }
+.cp-row {
+  display: grid; grid-template-columns: 1.4rem 1fr; gap: 0.6rem; align-items: start;
+  padding: 0.6rem 0.15rem; border-bottom: 1px solid var(--line); cursor: pointer;
+}
+.cp-row input { width: 1.1rem; height: 1.1rem; margin: 0.15rem 0 0; accent-color: var(--ink); }
+.cp-what { display: grid; gap: 0.1rem; min-width: 0; }
+.cp-name { font-weight: 600; font-size: 0.95rem; overflow-wrap: anywhere; cursor: pointer; }
+.cp-room { font-weight: 400; color: var(--muted); }
+.cp-effect { font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
+.cp-effect.is-loss { color: var(--burgundy); font-weight: 600; }
+.cp-effect.is-ask { color: var(--ink); font-weight: 600; }
+.cp-tag {
+  display: inline-block; margin-left: 0.5rem; padding: 0.05rem 0.5rem; border: 1px solid var(--line); border-radius: 999px;
+  font-size: 0.72rem; font-weight: 500; color: var(--muted); vertical-align: 0.08em; white-space: nowrap;
+}
+.cp-sub { display: flex; align-items: flex-start; gap: 0.45rem; margin-top: 0.4rem; font-size: 0.85rem; color: var(--ink); cursor: pointer; }
+.cp-sub.is-off { color: var(--muted); cursor: default; }
+.cp-row .cp-sub input { width: 0.95rem; height: 0.95rem; margin: 0.15rem 0 0; flex: none; }
+.cp-row.is-done { cursor: default; }
+.cp-row.is-done .cp-name { color: var(--muted); font-weight: 500; cursor: default; }
+.cp-more {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: 100%; box-sizing: border-box;
+  margin: 0.75rem 0 0; padding: 0.55rem 0.75rem; font-size: 0.88rem; text-align: left;
+}
+.cp-chev { color: var(--muted); white-space: nowrap; }
+.cp-chev b { font-weight: 400; margin-left: 0.15rem; }
+.cp-why {
+  margin: -0.4rem 0 1rem; padding: 0.5rem 0.7rem; font-size: 0.85rem; line-height: 1.5; color: var(--ink);
+  background: color-mix(in srgb, var(--rule-soft) 45%, var(--paper-card)); border-radius: 8px;
+}
+.cp-why .cp-tag { margin-left: 0; margin-right: 0.15rem; background: var(--panel); }
+.cp-why.cp-blocked {
+  background: color-mix(in srgb, var(--gold) 14%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--panel));
+}
+.cp-note { margin: 0.9rem 0 0.4rem; font-size: 0.85rem; color: var(--muted); }
+.cp-foot {
+  display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+  padding: 0.8rem 1.35rem 1.1rem; border-top: 1px solid var(--line);
+}
+.cp-sum { margin-right: auto; font-size: 0.85rem; color: var(--muted); flex: 1 1 12rem; }
+.cp-error { flex-basis: 100%; order: -1; margin: 0; font-size: 0.85rem; color: var(--burgundy); font-weight: 700; }
+.cp-foot button { padding: 0.5rem 0.9rem; }
+.cp-foot button:disabled, .cp-all button:disabled { opacity: 0.55; cursor: default; }
+.cp-more:disabled { cursor: default; background: var(--panel); color: var(--ink); }
+
+/* The strip under the toolbar: the offer after saving, or the result of a copy. */
+.cp-strip {
+  display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+  margin: 0 0 1rem; padding: 0.55rem 0.75rem; font-size: 0.9rem; line-height: 1.4;
+  background: color-mix(in srgb, var(--gold) 14%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--panel)); border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.cp-strip[hidden], .cp-more[hidden], .cp-group-head[hidden], .cp-list[hidden] { display: none; }
+.cp-strip.is-ok {
+  background: color-mix(in srgb, var(--moss) 12%, var(--panel));
+  border-color: color-mix(in srgb, var(--moss) 45%, var(--panel));
+}
+.cp-strip-text { flex: 1 1 16rem; }
+.cp-strip button { padding: 0.3rem 0.65rem; }
+
+@media (max-width: 600px) {
+  #copy-dialog { width: calc(100vw - 1.2rem); max-height: calc(100dvh - 2rem); margin: 1rem auto auto; }
+  .cp-title { padding: 1rem 0.95rem 0.35rem; }
+  .cp-body { padding: 0 0.95rem 0.2rem; }
+  .cp-foot { padding: 0.75rem 0.95rem 0.9rem; }
+  .cp-foot .cp-sum { flex-basis: 100%; }
+  .cp-foot button { flex: 1; }
+  .cp-strip-text { flex-basis: 100%; }
+}
+
+/* Never on paper, and never measured as if it were (html.printing: app.js). */
+@media print {
+  #copy-layout, .cp-strip, #copy-dialog { display: none !important; }
+}
+html.printing #copy-layout, html.printing .cp-strip, html.printing #copy-dialog { display: none !important; }
+
+/* ---- random student picker ---- */
+
+/* Under the Students card. Before a pick: one plain full-width button (it
+   changes nothing, so no burgundy). After: the button gives way to a card
+   built like the Students card, with the name as a row like a student's, and
+   Pick again / Clear in a foot like the card's own. */
+.picker-box { display: grid; }
+.picker-box[hidden] { display: none; }
+#pick-student { width: 100%; }
+#pick-student[hidden] { display: none; }
+.picker-card {
+  display: grid; gap: 0.5rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+}
+.picker-card[hidden] { display: none; }
+.picker-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.4rem; }
+.picker-head h3 { margin: 0; font: inherit; font-weight: 700; font-size: 1.05rem; }
+.picker-head .count { white-space: nowrap; }
+.picker-name {
+  padding: 0.4rem 0.6rem;
+  font-size: 0.9rem; font-weight: 600; color: var(--ink);
+  background: var(--seat-taken);
+  border: 1px solid var(--desk-1-line);
+  border-radius: var(--radius-sm);
+}
+.picker-name.empty { color: var(--muted); font-weight: 400; }
+.picker-foot { display: flex; gap: 0.4rem; }
+.picker-foot button { flex: 1; font-size: 0.8rem; padding: 0.35rem; }
+.picker-foot button.quiet { flex: 0 0 auto; padding-inline: 0.7rem; }
+/* The picked seat: a steady burgundy ring, above its neighbours. */
+.seat.picked { outline: 2px solid var(--burgundy); outline-offset: 1px; z-index: 2; }
+/* Never on paper. */
+@media print {
+  .picker-box { display: none !important; }
+  .seat.picked { outline: 0; }
+}
+html.printing .picker-box { display: none !important; }
+html.printing .seat.picked { outline: 0; }

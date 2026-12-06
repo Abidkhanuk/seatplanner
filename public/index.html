@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seat Planner</title>
+  <!-- The app's mark: a room seen from above. -->
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <!-- House tokens first: styles.css derives every colour from them. -->
+  <link rel="stylesheet" href="src/vendor/tokens.css">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <!-- The sign-in gate: live site and emulators only (src/config.js). While it
+       is up, body.gated hides the header and the app below it. -->
+  <div class="gate" id="gate" hidden>
+    <img class="crest" src="assets/logo.svg" alt="">
+    <h1>Seat Planner</h1>
+    <p class="gate-msg" id="gate-msg" role="status">Loading…</p>
+    <button class="primary" id="gate-btn" hidden></button>
+  </div>
+
+  <header>
+    <img class="crest" src="assets/logo.svg" alt="">
+    <h1 id="app-title">Seat Planner</h1>
+    <!-- In a class the header names it instead: class, room, teacher, and the
+         seating actions that belong to it. -->
+    <div class="class-head" id="class-head" hidden>
+      <h1 class="class-title" id="class-title"></h1>
+      <span class="class-meta" id="class-meta"></span>
+      <span class="role" id="role"></span>
+      <span class="count" id="out-count"></span>
+      <!-- On paper only: when this copy was printed. -->
+      <span class="print-only" id="print-date"></span>
+    </div>
+    <nav class="tabs">
+      <button id="print-chart" class="tab" hidden>Print</button>
+      <button id="tab-seating" class="tab" hidden>Seating</button>
+      <button id="tab-layout"  class="tab" hidden>Desk layout</button>
+      <!-- Only while a filter is set: back to those results. My classes then
+           clears the filters and shows the teacher's own cards (app.js). -->
+      <button id="tab-results" class="tab" hidden>Back to results</button>
+      <button id="tab-classes" class="tab" hidden>My classes</button>
+    </nav>
+    <!-- Who is signed in, and the way out. My classes face only; never printed. -->
+    <span class="who" id="who" hidden>
+      <span id="who-name"></span>
+      <button id="sign-out" class="who-out">Sign out</button>
+    </span>
+  </header>
+
+  <main>
+    <!-- ===== Landing: the teacher's classes ===== -->
+    <section id="view-classes">
+      <div class="toolbar">
+        <!-- No visible labels: each list's first option ("All subjects"…) says
+             what it filters. aria-label keeps them named for screen readers. -->
+        <select id="subject" aria-label="Subject"></select>
+        <select id="year" aria-label="Year"></select>
+        <select id="teacher" aria-label="Teacher"></select>
+        <button id="clear-filters" hidden>Clear</button>
+      </div>
+
+      <p class="notice" id="route-error" role="alert" hidden></p>
+      <!-- My classes can be put in the teacher's own order: a grip on each card
+           (app.js, "My classes order"). Back to A–Z shows only while an order is saved. -->
+      <div class="grid-head">
+        <h2 class="grid-title" id="grid-title">My classes</h2>
+        <button type="button" id="reorder-az" class="quiet" hidden>Back to A–Z</button>
+        <span class="count" id="reorder-status" role="status" aria-live="polite"></span>
+        <span class="sr-only" id="reorder-how">Drag to move this class. With the keyboard, the arrow keys move it.</span>
+      </div>
+      <div class="card-grid" id="class-grid"></div>
+    </section>
+
+    <!-- ===== One class: its seating chart ===== -->
+    <section id="view-seating" hidden>
+      <p class="hint" id="cover-banner" hidden></p>
+      <div id="seating"></div>
+      <!-- Random student picker (app.js, "random student picker"). Moved under
+           the Students card by the seating view on every render, like the seat
+           actions. Screen only. -->
+      <div class="picker-box" id="picker-box" hidden>
+        <button id="pick-student">Pick a student</button>
+        <!-- After a pick the button gives way to a card built like the
+             Students card. -->
+        <div class="picker-card" id="picker-result" hidden>
+          <div class="picker-head">
+            <h3>Picked</h3>
+            <span class="count" id="picker-progress"></span>
+          </div>
+          <div class="picker-name" id="picker-name" role="status" aria-live="polite" aria-atomic="true"><span class="sr-only" id="picker-restart"></span><span id="picker-who"></span></div>
+          <div class="picker-foot">
+            <button id="pick-again">Pick again</button>
+            <button id="picker-close" class="quiet">Clear</button>
+          </div>
+        </div>
+      </div>
+      <!-- Moved under the Students card by the seating view on every render, so
+           the actions sit beside the list they act on. Owner only. -->
+      <div class="seat-actions" id="seat-actions" hidden>
+        <button id="move-seats">Change seating</button>
+        <button id="save-seating" class="save" disabled>Save seating</button>
+        <button id="cancel-move" hidden>Cancel</button>
+        <span class="count" id="seating-status"></span>
+      </div>
+    </section>
+
+    <!-- ===== Desk layout: the open class's own ===== -->
+    <section id="view-layout" hidden>
+      <!-- Every control on one line, Save included; the read-outs (rotation
+           target, desk and seat counts) sit on the furniture line below. -->
+      <div class="toolbar layout-bar">
+        <label for="rows">Rows</label>
+        <input type="number" id="rows" min="1" max="25" value="15">
+        <label for="cols">Cols</label>
+        <input type="number" id="cols" min="1" max="25" value="15">
+        <label for="board">Board on</label>
+        <select id="board">
+          <option value="top">Top</option>
+          <option value="right">Right</option>
+          <option value="bottom">Bottom</option>
+          <option value="left">Left</option>
+        </select>
+        <span class="bar-sep" aria-hidden="true"></span>
+        <button id="clear">Clear</button>
+        <button id="save" class="save" disabled>Save layout</button>
+        <!-- Copy the SAVED layout to the teacher's other classes (app.js, "copy
+             layout"). Only for a class you teach, when you teach another. -->
+        <button id="copy-layout" hidden>Copy to other classes…</button>
+        <span class="count" id="status"></span>
+      </div>
+      <!-- Right after Save layout, when the teacher's other classes in this room
+           (or with no room) don't have it. "Not now" hides it until the next save. -->
+      <div class="cp-strip" id="copy-offer" hidden>
+        <span class="cp-strip-text" id="copy-offer-text"></span>
+        <button class="primary" id="copy-offer-go">Copy to other classes…</button>
+        <button class="quiet" id="copy-offer-no">Not now</button>
+      </div>
+      <p class="cp-strip" id="copy-result" role="status" hidden></p>
+      <p class="hint" id="layout-hint" hidden></p>
+
+      <!-- Tools on the left, the room on the right — the same shape as the
+           Seating screen, so the palette sits beside the cells it fills. -->
+      <div class="layout-work">
+        <aside class="layout-tools">
+          <h3 class="tools-head">Add furniture</h3>
+          <div class="tool-list">
+            <button id="tool-single" class="tool"><span class="swatch s1x1"></span>Single</button>
+            <button id="tool-double-h" class="tool"><span class="swatch s2x1"></span>Double ↔</button>
+            <button id="tool-double-v" class="tool"><span class="swatch s1x2"></span>Double ↕</button>
+            <button id="tool-quad" class="tool"><span class="swatch s2x2"></span>Table (4)</button>
+            <button id="tool-none" class="tool active">Move / select</button>
+          </div>
+
+          <h3 class="tools-head">Selected desk</h3>
+          <div class="tool-list">
+            <button id="teacher-desk" class="tool" disabled>
+              <span class="swatch s2x1 teacher"></span><span id="teacher-desk-label">Teacher desk</span>
+            </button>
+            <!-- The same removal as double-clicking a desk (room-editor.js). -->
+            <button id="remove-desk" class="tool" disabled>Remove desk</button>
+          </div>
+
+          <h3 class="tools-head">Rotate</h3>
+          <div class="rotate-row">
+            <button id="rot-ccw" title="Rotate anticlockwise">↺</button>
+            <button id="rot-cw"  title="Rotate clockwise">↻</button>
+            <button id="rot-reset" title="Set back to square">0°</button>
+          </div>
+          <p class="count" id="rot-target"></p>
+
+          <p class="tools-foot"><span class="count" id="count"></span> ·
+            <span class="count" id="seat-count"></span></p>
+        </aside>
+
+        <div class="layout-main">
+          <div class="plan" id="layout-plan">
+            <div class="board" id="board-marker" title="Drag to another wall to move the board">Front of room / board</div>
+            <div id="grid"></div>
+          </div>
+          <p class="attrib" id="layout-attrib"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- "Copy this layout to your other classes": the app's one dialog, opened
+       with showModal() (focus stays inside; Esc and Cancel close it). The list
+       scrolls; the title and the buttons stay in view. Filled by app.js. -->
+  <dialog id="copy-dialog" class="cp-box" aria-labelledby="cp-title">
+    <h2 class="cp-title" id="cp-title">Copy this layout to your other classes</h2>
+    <div class="cp-body">
+      <p class="cp-lead" id="cp-lead"></p>
+      <p class="cp-why" id="cp-why" hidden><span class="cp-tag">Same students</span> <span id="cp-why-text"></span></p>
+      <!-- Only while the open class has unsaved seat changes: then no second tick can be used. -->
+      <p class="cp-why cp-blocked" id="cp-blocked" hidden></p>
+      <div class="cp-group-head" id="cp-group-head">
+        <span id="cp-heading"></span>
+        <span class="cp-all"><button type="button" id="cp-tick-all">Tick all</button><button type="button" id="cp-untick-all">Untick all</button></span>
+      </div>
+      <div class="cp-list" id="cp-list"></div>
+      <button type="button" class="cp-more" id="cp-more" aria-expanded="false" aria-controls="cp-others" hidden>
+        <span id="cp-more-text"></span><span class="cp-chev" id="cp-more-chev">Show <b>▾</b></span>
+      </button>
+      <div class="cp-list cp-others" id="cp-others" hidden></div>
+      <p class="cp-note" id="cp-note"></p>
+    </div>
+    <div class="cp-foot">
+      <span class="cp-sum" id="cp-sum" aria-live="polite"></span>
+      <p class="cp-error" id="cp-error" role="alert" hidden></p>
+      <button type="button" id="cp-cancel">Cancel</button>
+      <button type="button" class="primary" id="cp-go" disabled>Copy</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
