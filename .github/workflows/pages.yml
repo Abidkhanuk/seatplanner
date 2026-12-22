@@ -1,4 +1,5 @@
-# Publishes the demo to GitHub Pages on every push to main.
+# Publishes the demo to GitHub Pages on every push to main, once the unit tests and
+# project checks pass. If either fails, nothing is published and the live demo stays as it was.
 # One-time setup: repository Settings → Pages → Build and deployment → Source: "GitHub Actions".
 # Only public/ is published; the app runs entirely on the made-up test data (DEMO in
 # public/src/config.js), so there is no sign-in and no database.
@@ -15,7 +16,18 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Neither needs npm install.
+      - run: npm test
+      - run: npm run check
   deploy:
+    needs: test
     runs-on: ubuntu-latest
     environment:
       name: github-pages
